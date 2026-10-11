@@ -799,17 +799,12 @@ cartItemsEl.addEventListener('click', (e) => {
 
 /* ---- Fechamento do pedido (WhatsApp ou pagamento online) ---- */
 const BACKEND_SITE = 'https://motor.universodoscabides.com.br/site';
-const BACKEND_RESERVA = 'https://ml-reclamacoes-mediacoes.onrender.com/site';
-
-/* Reserva automática (24/09/2026): o motor titular é a VM da empresa. Se ela não
-   responder (queda/reinício), a MESMA chamada repete no Render — cliente não perde
-   o frete nem o pagamento. */
-async function fetchMotor(rota, opcoes) {
-  try {
-    const r = await fetch(`${BACKEND_SITE}${rota}`, opcoes);
-    if (![502, 503, 504, 520, 521, 522, 523, 524, 525, 526, 530].includes(r.status)) return r;
-  } catch (e) { /* VM inalcançável — tenta a reserva */ }
-  return fetch(`${BACKEND_RESERVA}${rota}`, opcoes);
+/* Sem reserva (11/10/2026): de 24/09 a 30/09 a chamada repetia no Render se a VM não
+   respondesse. O Render suspendeu a conta em 30/09 — serviço suspenso responde sem CORS, então
+   a "reserva" só trocava um erro por outro e atrasava a mensagem de falha pro cliente. Se um dia
+   voltar a existir uma reserva de verdade, ela precisa responder com CORS. */
+function fetchMotor(rota, opcoes) {
+  return fetch(`${BACKEND_SITE}${rota}`, opcoes);
 }
 
 function dadosDoCarrinho() {
