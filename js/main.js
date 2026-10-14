@@ -23,8 +23,8 @@ function buyHref(texto) {
 
 /* Supabase (chave publishable — feita para uso público no navegador).
    O site só tem permissão de INSERIR pedidos; nunca ler ou alterar. */
-const SUPA_URL = 'https://dzupvekojufcrrryjqbn.supabase.co';
-const SUPA_KEY = 'sb_publishable_rJy4GSoT3w2iIPyqfx3t0Q_vkGgm8IW';
+const SUPA_URL = 'https://db.universodoscabides.com.br';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InNlbGxlcmh1Yi12bSIsImlhdCI6MTc5MDk1NjA3OSwiZXhwIjoyMTA2MzE2MDc5fQ.lnSa6AVUGaL2HPgpqjfk1VMLUNf8MrpVOJgbIsU1MF0';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
