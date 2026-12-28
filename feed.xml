@@ -105,5 +105,54 @@
   <g:item_group_id>cabide-silhueta-3d</g:item_group_id>
   <g:color>Prata</g:color>
 </item>
+<item>
+  <g:id>cabide-silhueta-infantil-transparente-4240tr</g:id>
+  <g:title>Cabide Silhueta Infantil Transparente</g:title>
+  <g:description>O Cabide Silhueta Infantil tem o contorno do corpinho de criança: o maiô, o biquíni, o body, a camiseta ou o conjuntinho ficam armados como se estivessem vestidos, e o cliente enxerga o caimento da peça ainda na arara.</g:description>
+  <g:link>https://universodoscabides.com.br/p/cabide-silhueta-infantil.html?cor=transparente</g:link>
+  <g:image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-infantil-transparente-4240tr.webp</g:image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-infantil-transparente-4240tr-2.webp</g:additional_image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-infantil-transparente-4240tr-med.webp</g:additional_image_link>
+  <g:price>8.99 BRL</g:price>
+  <g:availability>in stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Universo dos Cabides</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:mpn>4240TR</g:mpn>
+  <g:item_group_id>cabide-silhueta-infantil</g:item_group_id>
+  <g:color>Transparente</g:color>
+</item>
+<item>
+  <g:id>cabide-silhueta-infantil-preto-4240pr</g:id>
+  <g:title>Cabide Silhueta Infantil Preto</g:title>
+  <g:description>O Cabide Silhueta Infantil tem o contorno do corpinho de criança: o maiô, o biquíni, o body, a camiseta ou o conjuntinho ficam armados como se estivessem vestidos, e o cliente enxerga o caimento da peça ainda na arara.</g:description>
+  <g:link>https://universodoscabides.com.br/p/cabide-silhueta-infantil.html?cor=preto</g:link>
+  <g:image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-infantil-preto-4240pr.webp</g:image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-infantil-preto-4240pr-med.webp</g:additional_image_link>
+  <g:price>6.50 BRL</g:price>
+  <g:availability>in stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Universo dos Cabides</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:mpn>4240PR</g:mpn>
+  <g:item_group_id>cabide-silhueta-infantil</g:item_group_id>
+  <g:color>Preto</g:color>
+</item>
+<item>
+  <g:id>cabide-silhueta-infantil-prata-4240pt</g:id>
+  <g:title>Cabide Silhueta Infantil Prata</g:title>
+  <g:description>O Cabide Silhueta Infantil tem o contorno do corpinho de criança: o maiô, o biquíni, o body, a camiseta ou o conjuntinho ficam armados como se estivessem vestidos, e o cliente enxerga o caimento da peça ainda na arara.</g:description>
+  <g:link>https://universodoscabides.com.br/p/cabide-silhueta-infantil.html?cor=prata</g:link>
+  <g:image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-infantil-prata-4240pt.webp</g:image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-infantil-prata-4240pt-med.webp</g:additional_image_link>
+  <g:price>7.00 BRL</g:price>
+  <g:availability>in stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Universo dos Cabides</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:mpn>4240PT</g:mpn>
+  <g:item_group_id>cabide-silhueta-infantil</g:item_group_id>
+  <g:color>Prata</g:color>
+</item>
 </channel>
 </rss>

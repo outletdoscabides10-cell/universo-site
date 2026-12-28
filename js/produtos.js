@@ -174,5 +174,110 @@ window.PRODUTOS = [
   },
   "indicado": "Biquíni, maiô, body, lingerie e moda fitness",
   "desc": "O Cabide Silhueta 3D tem volume de corpo de verdade: as hastes da frente formam o busto, então o biquíni, o maiô e a lingerie ficam vestidos na arara, com o caimento que a cliente vai ver no corpo.\n\nA estrutura vazada em plástico rígido é leve e resistente, com gancho integrado e travas laterais que seguram a peça no lugar. Os cabides encaixam um no outro para guardar sem ocupar espaço no estoque.\n\nIdeal para loja de moda praia, moda íntima e fitness: pendure o conjunto completo, parte de cima e de baixo juntas, e transforme a arara numa vitrine.\n\nEscolha a cor que combina com a sua loja:\n• Transparente: deixa a estampa e a cor da peça em primeiro plano.\n• Preto: dá contraste e destaca as peças claras.\n• Prata: visual moderno, que deixa a arara uniforme.\n\nMedidas: 77 cm de altura e 40 cm de largura.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-silhueta-infantil-transparente-4240tr",
+  "anuncio": "cabide-silhueta-infantil",
+  "anuncio_nome": "Cabide Silhueta Infantil",
+  "cor": "Transparente",
+  "variante3d": "Transparente",
+  "nome": "Cabide Silhueta Infantil Transparente",
+  "sku": "4240TR",
+  "kit": "",
+  "preco": "8,99",
+  "unidades": 1,
+  "preco_unit": "8,99",
+  "cats": [
+   "cabides",
+   "acrilico",
+   "silhuetas"
+  ],
+  "material": "Acrílico cristal",
+  "galeria": [
+   "",
+   "-2",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-silhueta-infantil.glb",
+  "camera3d": "0deg 90deg 1.3m",
+  "video": "assets/videos/cabide-silhueta-infantil.mp4",
+  "video_capa": "assets/videos/cabide-silhueta-infantil.webp",
+  "medidas": {
+   "Altura": "58,5 cm",
+   "Largura": "31 cm (na parte mais larga)",
+   "Espessura": "9 mm"
+  },
+  "indicado": "Moda infantil: biquíni, maiô, body, camiseta e conjuntinho",
+  "desc": "O Cabide Silhueta Infantil tem o contorno do corpinho de criança: o maiô, o biquíni, o body, a camiseta ou o conjuntinho ficam armados como se estivessem vestidos, e o cliente enxerga o caimento da peça ainda na arara.\n\nÉ ideal para a loja de moda infantil montar os seus looks, tanto de moda praia quanto de moda casual. Funciona na arara comum, na parede ou na vitrine, sem nenhuma adaptação.\n\nEscolha a cor que combina com a sua loja:\n• Transparente: acrílico cristal que deixa a estampa e a cor da peça em primeiro plano.\n• Preto: plástico resistente que dá contraste e destaca as peças claras.\n• Prata: plástico resistente com visual moderno, que deixa a arara uniforme.\n\nMedidas: 58,5 cm de altura, 31 cm de largura e 9 mm de espessura.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-silhueta-infantil-preto-4240pr",
+  "anuncio": "cabide-silhueta-infantil",
+  "anuncio_nome": "Cabide Silhueta Infantil",
+  "cor": "Preto",
+  "variante3d": "Preto",
+  "nome": "Cabide Silhueta Infantil Preto",
+  "sku": "4240PR",
+  "kit": "",
+  "preco": "6,50",
+  "unidades": 1,
+  "preco_unit": "6,50",
+  "cats": [
+   "cabides",
+   "plastico",
+   "plastico-preto",
+   "silhuetas"
+  ],
+  "material": "Plástico resistente",
+  "galeria": [
+   "",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-silhueta-infantil.glb",
+  "camera3d": "0deg 90deg 1.3m",
+  "video": "assets/videos/cabide-silhueta-infantil.mp4",
+  "video_capa": "assets/videos/cabide-silhueta-infantil.webp",
+  "medidas": {
+   "Altura": "58,5 cm",
+   "Largura": "31 cm (na parte mais larga)",
+   "Espessura": "9 mm"
+  },
+  "indicado": "Moda infantil: biquíni, maiô, body, camiseta e conjuntinho",
+  "desc": "O Cabide Silhueta Infantil tem o contorno do corpinho de criança: o maiô, o biquíni, o body, a camiseta ou o conjuntinho ficam armados como se estivessem vestidos, e o cliente enxerga o caimento da peça ainda na arara.\n\nÉ ideal para a loja de moda infantil montar os seus looks, tanto de moda praia quanto de moda casual. Funciona na arara comum, na parede ou na vitrine, sem nenhuma adaptação.\n\nEscolha a cor que combina com a sua loja:\n• Transparente: acrílico cristal que deixa a estampa e a cor da peça em primeiro plano.\n• Preto: plástico resistente que dá contraste e destaca as peças claras.\n• Prata: plástico resistente com visual moderno, que deixa a arara uniforme.\n\nMedidas: 58,5 cm de altura, 31 cm de largura e 9 mm de espessura.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-silhueta-infantil-prata-4240pt",
+  "anuncio": "cabide-silhueta-infantil",
+  "anuncio_nome": "Cabide Silhueta Infantil",
+  "cor": "Prata",
+  "variante3d": "Prata",
+  "nome": "Cabide Silhueta Infantil Prata",
+  "sku": "4240PT",
+  "kit": "",
+  "preco": "7,00",
+  "unidades": 1,
+  "preco_unit": "7,00",
+  "cats": [
+   "cabides",
+   "plastico",
+   "plastico-prata",
+   "silhuetas"
+  ],
+  "material": "Plástico resistente",
+  "galeria": [
+   "",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-silhueta-infantil.glb",
+  "camera3d": "0deg 90deg 1.3m",
+  "video": "assets/videos/cabide-silhueta-infantil.mp4",
+  "video_capa": "assets/videos/cabide-silhueta-infantil.webp",
+  "medidas": {
+   "Altura": "58,5 cm",
+   "Largura": "31 cm (na parte mais larga)",
+   "Espessura": "9 mm"
+  },
+  "indicado": "Moda infantil: biquíni, maiô, body, camiseta e conjuntinho",
+  "desc": "O Cabide Silhueta Infantil tem o contorno do corpinho de criança: o maiô, o biquíni, o body, a camiseta ou o conjuntinho ficam armados como se estivessem vestidos, e o cliente enxerga o caimento da peça ainda na arara.\n\nÉ ideal para a loja de moda infantil montar os seus looks, tanto de moda praia quanto de moda casual. Funciona na arara comum, na parede ou na vitrine, sem nenhuma adaptação.\n\nEscolha a cor que combina com a sua loja:\n• Transparente: acrílico cristal que deixa a estampa e a cor da peça em primeiro plano.\n• Preto: plástico resistente que dá contraste e destaca as peças claras.\n• Prata: plástico resistente com visual moderno, que deixa a arara uniforme.\n\nMedidas: 58,5 cm de altura, 31 cm de largura e 9 mm de espessura.\nVendido por unidade."
  }
 ];
