@@ -68,5 +68,111 @@ window.PRODUTOS = [
   "medidas": { "Altura": "77 cm", "Largura": "41 cm (na parte mais larga)", "Espessura": "9 mm" },
   "indicado": "Biquíni, maiô, body, lingerie e moda fitness",
   "desc": "O Cabide Silhueta Adulto tem o contorno do corpo feminino: o biquíni, o maiô, o body ou a lingerie ficam armados como se estivessem vestidos, e a cliente enxerga o caimento da peça ainda na arara, sem precisar ir ao provador.\n\nÉ o expositor padrão das lojas de moda praia, moda íntima e fitness. Funciona na arara comum, na parede ou na vitrine, sem nenhuma adaptação.\n\nEscolha a cor que combina com a sua loja:\n• Transparente: acrílico cristal que deixa a estampa e a cor da peça em primeiro plano.\n• Preto: plástico resistente que dá contraste e destaca as peças claras.\n• Prata: plástico resistente com visual moderno, que deixa a arara uniforme.\n\nMedidas: 77 cm de altura, 41 cm de largura e 9 mm de espessura.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-silhueta-3d-transparente-4239tr",
+  "anuncio": "cabide-silhueta-3d",
+  "anuncio_nome": "Cabide Silhueta 3D",
+  "cor": "Transparente",
+  "variante3d": "Transparente",
+  "nome": "Cabide Silhueta 3D Transparente",
+  "sku": "4239TR",
+  "kit": "",
+  "preco": "14,90",
+  "unidades": 1,
+  "preco_unit": "14,90",
+  "cats": [
+   "cabides",
+   "plastico",
+   "silhuetas"
+  ],
+  "material": "Plástico rígido cristal",
+  "galeria": [
+   "",
+   "-2",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-silhueta-3d.glb",
+  "camera3d": "28deg 84deg 1.68m",
+  "video": "assets/videos/cabide-silhueta-3d.mp4",
+  "video_capa": "assets/videos/cabide-silhueta-3d.webp",
+  "medidas": {
+   "Altura": "77 cm",
+   "Largura": "40 cm (na parte mais larga)",
+   "Formato": "3D, com volume no busto"
+  },
+  "indicado": "Biquíni, maiô, body, lingerie e moda fitness",
+  "desc": "O Cabide Silhueta 3D tem volume de corpo de verdade: as hastes da frente formam o busto, então o biquíni, o maiô e a lingerie ficam vestidos na arara, com o caimento que a cliente vai ver no corpo.\n\nA estrutura vazada em plástico rígido é leve e resistente, com gancho integrado e travas laterais que seguram a peça no lugar. Os cabides encaixam um no outro para guardar sem ocupar espaço no estoque.\n\nIdeal para loja de moda praia, moda íntima e fitness: pendure o conjunto completo, parte de cima e de baixo juntas, e transforme a arara numa vitrine.\n\nEscolha a cor que combina com a sua loja:\n• Transparente: deixa a estampa e a cor da peça em primeiro plano.\n• Preto: dá contraste e destaca as peças claras.\n• Prata: visual moderno, que deixa a arara uniforme.\n\nMedidas: 77 cm de altura e 40 cm de largura.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-silhueta-3d-preto-4239pr",
+  "anuncio": "cabide-silhueta-3d",
+  "anuncio_nome": "Cabide Silhueta 3D",
+  "cor": "Preto",
+  "variante3d": "Preto",
+  "nome": "Cabide Silhueta 3D Preto",
+  "sku": "4239PR",
+  "kit": "",
+  "preco": "9,99",
+  "unidades": 1,
+  "preco_unit": "9,99",
+  "cats": [
+   "cabides",
+   "plastico",
+   "plastico-preto",
+   "silhuetas"
+  ],
+  "material": "Plástico rígido",
+  "galeria": [
+   "",
+   "-2",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-silhueta-3d.glb",
+  "camera3d": "28deg 84deg 1.68m",
+  "video": "assets/videos/cabide-silhueta-3d.mp4",
+  "video_capa": "assets/videos/cabide-silhueta-3d.webp",
+  "medidas": {
+   "Altura": "77 cm",
+   "Largura": "40 cm (na parte mais larga)",
+   "Formato": "3D, com volume no busto"
+  },
+  "indicado": "Biquíni, maiô, body, lingerie e moda fitness",
+  "desc": "O Cabide Silhueta 3D tem volume de corpo de verdade: as hastes da frente formam o busto, então o biquíni, o maiô e a lingerie ficam vestidos na arara, com o caimento que a cliente vai ver no corpo.\n\nA estrutura vazada em plástico rígido é leve e resistente, com gancho integrado e travas laterais que seguram a peça no lugar. Os cabides encaixam um no outro para guardar sem ocupar espaço no estoque.\n\nIdeal para loja de moda praia, moda íntima e fitness: pendure o conjunto completo, parte de cima e de baixo juntas, e transforme a arara numa vitrine.\n\nEscolha a cor que combina com a sua loja:\n• Transparente: deixa a estampa e a cor da peça em primeiro plano.\n• Preto: dá contraste e destaca as peças claras.\n• Prata: visual moderno, que deixa a arara uniforme.\n\nMedidas: 77 cm de altura e 40 cm de largura.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-silhueta-3d-prata-4239pt",
+  "anuncio": "cabide-silhueta-3d",
+  "anuncio_nome": "Cabide Silhueta 3D",
+  "cor": "Prata",
+  "variante3d": "Prata",
+  "nome": "Cabide Silhueta 3D Prata",
+  "sku": "4239PT",
+  "kit": "",
+  "preco": "12,90",
+  "unidades": 1,
+  "preco_unit": "12,90",
+  "cats": [
+   "cabides",
+   "plastico",
+   "plastico-prata",
+   "silhuetas"
+  ],
+  "material": "Plástico rígido",
+  "galeria": [
+   "",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-silhueta-3d.glb",
+  "camera3d": "28deg 84deg 1.68m",
+  "video": "assets/videos/cabide-silhueta-3d.mp4",
+  "video_capa": "assets/videos/cabide-silhueta-3d.webp",
+  "medidas": {
+   "Altura": "77 cm",
+   "Largura": "40 cm (na parte mais larga)",
+   "Formato": "3D, com volume no busto"
+  },
+  "indicado": "Biquíni, maiô, body, lingerie e moda fitness",
+  "desc": "O Cabide Silhueta 3D tem volume de corpo de verdade: as hastes da frente formam o busto, então o biquíni, o maiô e a lingerie ficam vestidos na arara, com o caimento que a cliente vai ver no corpo.\n\nA estrutura vazada em plástico rígido é leve e resistente, com gancho integrado e travas laterais que seguram a peça no lugar. Os cabides encaixam um no outro para guardar sem ocupar espaço no estoque.\n\nIdeal para loja de moda praia, moda íntima e fitness: pendure o conjunto completo, parte de cima e de baixo juntas, e transforme a arara numa vitrine.\n\nEscolha a cor que combina com a sua loja:\n• Transparente: deixa a estampa e a cor da peça em primeiro plano.\n• Preto: dá contraste e destaca as peças claras.\n• Prata: visual moderno, que deixa a arara uniforme.\n\nMedidas: 77 cm de altura e 40 cm de largura.\nVendido por unidade."
  }
 ];

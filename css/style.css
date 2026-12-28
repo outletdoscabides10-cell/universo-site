@@ -2127,6 +2127,7 @@ button { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) { .an-girar.is-on svg { animation: none; } }
 .an-thumbs { gap: 10px; }
 .an-thumb { position: relative; width: 78px; height: 78px; }
+.an-thumb[hidden] { display: none; }
 .an-thumb img { object-fit: contain; }
 .an-tag { position: absolute; left: 5px; right: 5px; bottom: 5px; padding: 3px 0; font: 700 9.5px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; text-align: center; color: #fff; background: rgba(13, 31, 60, 0.82); border-radius: 6px; }
 .an-play { position: absolute; inset: 0 0 18px; display: grid; place-items: center; color: #fff; }
@@ -2150,4 +2151,5 @@ button { font-family: inherit; }
 @media (max-width: 520px) {
   .an-selo-mais { display: none; }
   .an-selo3d { padding: 7px 10px 7px 8px; }
+  .an-cor { width: calc((100% - 18px) / 3); max-width: 84px; }
 }

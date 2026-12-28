@@ -401,6 +401,9 @@ function paginaAnuncioHTML(id, vars) {
     })),
   };
 
+  // foto em uso: a cor que não tiver a sua esconde a miniatura (p/anuncio.js)
+  const temUso = (v) => (v.galeria || []).includes('-2');
+  const usoV = vars.find(temUso);
   const aval = avalDoAnuncio(vars);
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'ProductGroup',
@@ -467,7 +470,7 @@ function paginaAnuncioHTML(id, vars) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20261228d">
+  <link rel="stylesheet" href="../css/style.css?v=20261228f">
   <link rel="icon" href="../assets/favicon-64.png" type="image/png">
   <link rel="preload" href="../${p0.modelo3d}" as="fetch" type="model/gltf-binary" crossorigin>
   <script type="module" src="${MV_SRC}"></script>
@@ -501,7 +504,7 @@ function paginaAnuncioHTML(id, vars) {
           ${p0.modelo3d ? `<model-viewer id="anMv" class="an-item" src="../${p0.modelo3d}" poster="../${foto(p0)}"
             alt="${esc(nome)} em 3D: arraste para girar" variant-name="${esc(p0.variante3d || p0.cor)}"
             camera-controls touch-action="pan-y" interaction-prompt="auto" interaction-prompt-threshold="2500"
-            camera-orbit="0deg 90deg 1.68m" min-camera-orbit="auto auto 0.45m" max-camera-orbit="auto auto 2.2m"
+            camera-orbit="${esc(p0.camera3d || '0deg 90deg 1.68m')}" min-camera-orbit="auto auto 0.45m" max-camera-orbit="auto auto 2.2m"
             field-of-view="30deg" environment-image="neutral" exposure="1" shadow-intensity="0.45" shadow-softness="1"
             auto-rotate-delay="0" rotation-per-second="28deg" loading="eager" reveal="auto"></model-viewer>
           <span class="an-selo3d" id="anSelo3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>3D<span class="an-selo-mais"> · arraste para girar</span></span>
@@ -513,7 +516,7 @@ function paginaAnuncioHTML(id, vars) {
         </div>
         <div class="pp-thumbs an-thumbs">
           ${p0.modelo3d ? `<button class="pp-thumb an-thumb is-on" data-tipo="3d" type="button" aria-label="Ver em 3D"><img id="anThumb3d" src="../${foto(p0)}" alt=""><span class="an-tag">3D</span></button>` : ''}
-          ${(p0.galeria || []).includes('-2') ? `<button class="pp-thumb an-thumb" data-tipo="uso" type="button" aria-label="Ver o cabide em uso"><img id="anThumbUso" src="../${foto(p0, '-2')}" alt="" loading="lazy"><span class="an-tag">Em uso</span></button>` : ''}
+          ${usoV ? `<button class="pp-thumb an-thumb" data-tipo="uso" type="button" aria-label="Ver o cabide em uso"${temUso(p0) ? '' : ' hidden'}><img id="anThumbUso" src="../${foto(temUso(p0) ? p0 : usoV, '-2')}" alt="" loading="lazy"><span class="an-tag">Em uso</span></button>` : ''}
           <button class="pp-thumb an-thumb" data-tipo="med" type="button" aria-label="Ver medidas"><img id="anThumbMed" src="../${foto(p0, '-med')}" alt="" loading="lazy"><span class="an-tag">Medidas</span></button>
           ${p0.video ? `<button class="pp-thumb an-thumb" data-tipo="video" type="button" aria-label="Ver vídeo"><img src="../${p0.video_capa}" alt="" loading="lazy"><span class="an-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="an-tag">Vídeo</span></button>` : ''}
         </div>
@@ -562,7 +565,7 @@ function paginaAnuncioHTML(id, vars) {
   <div class="pp-toast" id="ppToast" hidden>Adicionado à sacola! <a href="../index.html#sacola">Ver sacola →</a></div>
 
   <script id="anDados" type="application/json">${JSON.stringify(dados).replace(/</g, '\\u003c')}</script>
-  <script src="anuncio.js?v=20261228b"></script>
+  <script src="anuncio.js?v=20261228c"></script>
 </body>
 </html>`;
 }

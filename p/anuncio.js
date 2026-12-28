@@ -42,7 +42,7 @@
     var v = V[atual];
     if (modo === 'uso' && v.uso) {
       img.src = v.uso;
-      img.alt = dados.nome + ' ' + v.cor + ' em uso, com biquíni na arara';
+      img.alt = dados.nome + ' ' + v.cor + ' em uso';
     } else {
       img.src = v.med;
       img.alt = 'Medidas do ' + dados.nome + ' ' + v.cor;
@@ -96,8 +96,14 @@
     }
     $('anThumb3d') && ($('anThumb3d').src = v.foto);
     $('anThumbMed').src = v.med;
-    if ($('anThumbUso') && v.uso) $('anThumbUso').src = v.uso;
-    if (modo === 'med' || modo === 'uso') fotoDoPalco();
+    var tUso = $('anThumbUso');
+    if (tUso) {
+      // cor sem foto em uso: some a miniatura (e o palco volta para o 3D)
+      if (v.uso) tUso.src = v.uso;
+      tUso.parentNode.hidden = !v.uso;
+    }
+    if (modo === 'uso' && !v.uso) mostrar(mv ? '3d' : 'med');
+    else if (modo === 'med' || modo === 'uso') fotoDoPalco();
     $('anCorNome').textContent = v.cor;
     $('anPreco').textContent = 'R$ ' + v.preco;
     $('anCat').textContent = dados.categoria + ' · SKU ' + v.sku;

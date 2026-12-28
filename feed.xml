@@ -55,5 +55,55 @@
   <g:item_group_id>cabide-silhueta-adulto</g:item_group_id>
   <g:color>Prata</g:color>
 </item>
+<item>
+  <g:id>cabide-silhueta-3d-transparente-4239tr</g:id>
+  <g:title>Cabide Silhueta 3D Transparente</g:title>
+  <g:description>O Cabide Silhueta 3D tem volume de corpo de verdade: as hastes da frente formam o busto, então o biquíni, o maiô e a lingerie ficam vestidos na arara, com o caimento que a cliente vai ver no corpo.</g:description>
+  <g:link>https://universodoscabides.com.br/p/cabide-silhueta-3d.html?cor=transparente</g:link>
+  <g:image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-3d-transparente-4239tr.webp</g:image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-3d-transparente-4239tr-2.webp</g:additional_image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-3d-transparente-4239tr-med.webp</g:additional_image_link>
+  <g:price>14.90 BRL</g:price>
+  <g:availability>in stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Universo dos Cabides</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:mpn>4239TR</g:mpn>
+  <g:item_group_id>cabide-silhueta-3d</g:item_group_id>
+  <g:color>Transparente</g:color>
+</item>
+<item>
+  <g:id>cabide-silhueta-3d-preto-4239pr</g:id>
+  <g:title>Cabide Silhueta 3D Preto</g:title>
+  <g:description>O Cabide Silhueta 3D tem volume de corpo de verdade: as hastes da frente formam o busto, então o biquíni, o maiô e a lingerie ficam vestidos na arara, com o caimento que a cliente vai ver no corpo.</g:description>
+  <g:link>https://universodoscabides.com.br/p/cabide-silhueta-3d.html?cor=preto</g:link>
+  <g:image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-3d-preto-4239pr.webp</g:image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-3d-preto-4239pr-2.webp</g:additional_image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-3d-preto-4239pr-med.webp</g:additional_image_link>
+  <g:price>9.99 BRL</g:price>
+  <g:availability>in stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Universo dos Cabides</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:mpn>4239PR</g:mpn>
+  <g:item_group_id>cabide-silhueta-3d</g:item_group_id>
+  <g:color>Preto</g:color>
+</item>
+<item>
+  <g:id>cabide-silhueta-3d-prata-4239pt</g:id>
+  <g:title>Cabide Silhueta 3D Prata</g:title>
+  <g:description>O Cabide Silhueta 3D tem volume de corpo de verdade: as hastes da frente formam o busto, então o biquíni, o maiô e a lingerie ficam vestidos na arara, com o caimento que a cliente vai ver no corpo.</g:description>
+  <g:link>https://universodoscabides.com.br/p/cabide-silhueta-3d.html?cor=prata</g:link>
+  <g:image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-3d-prata-4239pt.webp</g:image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-3d-prata-4239pt-med.webp</g:additional_image_link>
+  <g:price>12.90 BRL</g:price>
+  <g:availability>in stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Universo dos Cabides</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:mpn>4239PT</g:mpn>
+  <g:item_group_id>cabide-silhueta-3d</g:item_group_id>
+  <g:color>Prata</g:color>
+</item>
 </channel>
 </rss>
