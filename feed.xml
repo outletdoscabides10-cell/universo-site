@@ -4,6 +4,56 @@
 <title>Universo dos Cabides</title>
 <link>https://universodoscabides.com.br</link>
 <description>Cabides, araras e expositores para lojistas — direto de fábrica.</description>
-
+<item>
+  <g:id>cabide-silhueta-de-acrilico-4241tr</g:id>
+  <g:title>Cabide Silhueta Adulto Transparente</g:title>
+  <g:description>O Cabide Silhueta Adulto tem o contorno do corpo feminino: o biquíni, o maiô, o body ou a lingerie ficam armados como se estivessem vestidos, e a cliente enxerga o caimento da peça ainda na arara, sem precisar ir ao provador.</g:description>
+  <g:link>https://universodoscabides.com.br/p/cabide-silhueta-adulto.html?cor=transparente</g:link>
+  <g:image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-de-acrilico-4241tr.webp</g:image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-de-acrilico-4241tr-2.webp</g:additional_image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-de-acrilico-4241tr-med.webp</g:additional_image_link>
+  <g:price>9.00 BRL</g:price>
+  <g:availability>in stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Universo dos Cabides</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:mpn>4241TR</g:mpn>
+  <g:item_group_id>cabide-silhueta-adulto</g:item_group_id>
+  <g:color>Transparente</g:color>
+</item>
+<item>
+  <g:id>cabide-silhueta-preto-4241pr</g:id>
+  <g:title>Cabide Silhueta Adulto Preto</g:title>
+  <g:description>O Cabide Silhueta Adulto tem o contorno do corpo feminino: o biquíni, o maiô, o body ou a lingerie ficam armados como se estivessem vestidos, e a cliente enxerga o caimento da peça ainda na arara, sem precisar ir ao provador.</g:description>
+  <g:link>https://universodoscabides.com.br/p/cabide-silhueta-adulto.html?cor=preto</g:link>
+  <g:image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-preto-4241pr.webp</g:image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-preto-4241pr-2.webp</g:additional_image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-preto-4241pr-med.webp</g:additional_image_link>
+  <g:price>7.00 BRL</g:price>
+  <g:availability>in stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Universo dos Cabides</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:mpn>4241PR</g:mpn>
+  <g:item_group_id>cabide-silhueta-adulto</g:item_group_id>
+  <g:color>Preto</g:color>
+</item>
+<item>
+  <g:id>cabide-silhueta-prata-4241pt</g:id>
+  <g:title>Cabide Silhueta Adulto Prata</g:title>
+  <g:description>O Cabide Silhueta Adulto tem o contorno do corpo feminino: o biquíni, o maiô, o body ou a lingerie ficam armados como se estivessem vestidos, e a cliente enxerga o caimento da peça ainda na arara, sem precisar ir ao provador.</g:description>
+  <g:link>https://universodoscabides.com.br/p/cabide-silhueta-adulto.html?cor=prata</g:link>
+  <g:image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-prata-4241pt.webp</g:image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-prata-4241pt-2.webp</g:additional_image_link>
+  <g:additional_image_link>https://universodoscabides.com.br/assets/products/cabide-silhueta-prata-4241pt-med.webp</g:additional_image_link>
+  <g:price>8.00 BRL</g:price>
+  <g:availability>in stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Universo dos Cabides</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:mpn>4241PT</g:mpn>
+  <g:item_group_id>cabide-silhueta-adulto</g:item_group_id>
+  <g:color>Prata</g:color>
+</item>
 </channel>
 </rss>

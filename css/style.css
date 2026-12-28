@@ -2105,3 +2105,49 @@ button { font-family: inherit; }
 .pp-aval-item blockquote { font-size: 14.5px; color: var(--ink); line-height: 1.6; margin: 8px 0 10px; }
 .pp-aval-item figcaption { font-size: 12px; color: var(--ink-soft); }
 @media (max-width: 860px) { .pp-aval-lista { grid-template-columns: 1fr; } }
+
+/* ================================================================
+   ANÚNCIO PREMIUM (28/12/2026): capa 3D girável + medidas + vídeo
+   + cores na mesma página (p/<anuncio>.html, script p/anuncio.js)
+   ================================================================ */
+.an-palco { position: relative; display: grid; }
+.an-palco > .an-item { position: absolute; inset: 0; width: 100%; height: 100%; }
+.an-palco > [hidden] { display: none !important; }
+.an-palco model-viewer { background: #fff; --poster-color: #fff; --progress-bar-color: var(--blue-600); --progress-bar-height: 3px; }
+.an-palco img.an-item { object-fit: contain; background: #fff; }
+.an-palco video.an-item { object-fit: contain; background: #f3f5f9; }
+.an-selo3d { position: absolute; left: 14px; top: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px 8px 10px; font: 700 11.5px/1 var(--font); letter-spacing: 0.03em; color: var(--navy-900); background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); border-radius: 999px; pointer-events: none; }
+.an-selo3d svg { width: 16px; height: 16px; color: var(--blue-600); }
+.an-girar { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; font: 700 12.5px/1 var(--font); color: var(--navy-900); background: #fff; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; box-shadow: 0 2px 10px rgba(13, 31, 60, 0.08); transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease; }
+.an-girar svg { width: 16px; height: 16px; }
+.an-girar:hover { border-color: var(--blue-600); color: var(--blue-600); }
+.an-girar.is-on { background: var(--navy-800); border-color: var(--navy-800); color: #fff; }
+.an-girar.is-on svg { animation: an-gira 1.4s linear infinite; }
+@keyframes an-gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .an-girar.is-on svg { animation: none; } }
+.an-thumbs { gap: 10px; }
+.an-thumb { position: relative; width: 78px; height: 78px; }
+.an-thumb img { object-fit: contain; }
+.an-tag { position: absolute; left: 5px; right: 5px; bottom: 5px; padding: 3px 0; font: 700 9.5px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; text-align: center; color: #fff; background: rgba(13, 31, 60, 0.82); border-radius: 6px; }
+.an-play { position: absolute; inset: 0 0 18px; display: grid; place-items: center; color: #fff; }
+.an-play svg { width: 26px; height: 26px; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55)); }
+.an-cores .pp-rotulo b { color: var(--navy-900); letter-spacing: 0; text-transform: none; font-size: 13px; }
+.an-cor { width: 84px; cursor: pointer; }
+.an-cor img { width: 52px; height: 52px; }
+.an-cor.is-on { box-shadow: 0 0 0 1px var(--blue-600) inset; }
+.an-ficha { margin-top: 20px; }
+.an-ficha h2 { font-size: 15px; color: var(--navy-900); margin-bottom: 10px; }
+.an-ficha dl { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.an-ficha dl > div { display: grid; grid-template-columns: 38% 1fr; gap: 12px; padding: 10px 14px; font-size: 14px; }
+.an-ficha dl > div:nth-child(odd) { background: var(--bg-soft, #f6f8fb); }
+.an-ficha dt { color: var(--ink-soft); font-weight: 600; }
+.an-ficha dd { color: var(--navy-900); margin: 0; }
+@media (max-width: 860px) {
+  .an-thumb { width: 70px; height: 70px; }
+  .an-selo3d { left: 10px; top: 10px; }
+  .an-girar { right: 10px; bottom: 10px; }
+}
+@media (max-width: 520px) {
+  .an-selo-mais { display: none; }
+  .an-selo3d { padding: 7px 10px 7px 8px; }
+}

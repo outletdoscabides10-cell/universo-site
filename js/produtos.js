@@ -1,1 +1,72 @@
-window.PRODUTOS = [];
+/* Catálogo do site — recomeçado do zero em 28/12/2026 no PADRÃO PREMIUM do dono:
+   capa no fundo branco com 3D girável, foto de medidas, vídeo do produto e as
+   variações de cor na MESMA página de anúncio (campo "anuncio" agrupa as cores).
+   Depois de mexer aqui: node tools/gerar-paginas.js && node tools/gerar-feed.js */
+window.PRODUTOS = [
+ {
+  "slug": "cabide-silhueta-de-acrilico-4241tr",
+  "anuncio": "cabide-silhueta-adulto",
+  "anuncio_nome": "Cabide Silhueta Adulto",
+  "cor": "Transparente",
+  "variante3d": "Transparente",
+  "nome": "Cabide Silhueta Adulto Transparente",
+  "sku": "4241TR",
+  "kit": "",
+  "preco": "9,00",
+  "unidades": 1,
+  "preco_unit": "9,00",
+  "cats": ["cabides", "acrilico", "silhuetas"],
+  "material": "Acrílico cristal",
+  "galeria": ["", "-2", "-med"],
+  "modelo3d": "assets/3d/cabide-silhueta-adulto.glb",
+  "video": "assets/videos/cabide-silhueta-adulto.mp4",
+  "video_capa": "assets/videos/cabide-silhueta-adulto.webp",
+  "medidas": { "Altura": "77 cm", "Largura": "41 cm (na parte mais larga)", "Espessura": "9 mm" },
+  "indicado": "Biquíni, maiô, body, lingerie e moda fitness",
+  "desc": "O Cabide Silhueta Adulto tem o contorno do corpo feminino: o biquíni, o maiô, o body ou a lingerie ficam armados como se estivessem vestidos, e a cliente enxerga o caimento da peça ainda na arara, sem precisar ir ao provador.\n\nÉ o expositor padrão das lojas de moda praia, moda íntima e fitness. Funciona na arara comum, na parede ou na vitrine, sem nenhuma adaptação.\n\nEscolha a cor que combina com a sua loja:\n• Transparente: acrílico cristal que deixa a estampa e a cor da peça em primeiro plano.\n• Preto: plástico resistente que dá contraste e destaca as peças claras.\n• Prata: plástico resistente com visual moderno, que deixa a arara uniforme.\n\nMedidas: 77 cm de altura, 41 cm de largura e 9 mm de espessura.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-silhueta-preto-4241pr",
+  "anuncio": "cabide-silhueta-adulto",
+  "anuncio_nome": "Cabide Silhueta Adulto",
+  "cor": "Preto",
+  "variante3d": "Preto",
+  "nome": "Cabide Silhueta Adulto Preto",
+  "sku": "4241PR",
+  "kit": "",
+  "preco": "7,00",
+  "unidades": 1,
+  "preco_unit": "7,00",
+  "cats": ["cabides", "plastico", "plastico-preto", "silhuetas"],
+  "material": "Plástico resistente",
+  "galeria": ["", "-2", "-med"],
+  "modelo3d": "assets/3d/cabide-silhueta-adulto.glb",
+  "video": "assets/videos/cabide-silhueta-adulto.mp4",
+  "video_capa": "assets/videos/cabide-silhueta-adulto.webp",
+  "medidas": { "Altura": "77 cm", "Largura": "41 cm (na parte mais larga)", "Espessura": "9 mm" },
+  "indicado": "Biquíni, maiô, body, lingerie e moda fitness",
+  "desc": "O Cabide Silhueta Adulto tem o contorno do corpo feminino: o biquíni, o maiô, o body ou a lingerie ficam armados como se estivessem vestidos, e a cliente enxerga o caimento da peça ainda na arara, sem precisar ir ao provador.\n\nÉ o expositor padrão das lojas de moda praia, moda íntima e fitness. Funciona na arara comum, na parede ou na vitrine, sem nenhuma adaptação.\n\nEscolha a cor que combina com a sua loja:\n• Transparente: acrílico cristal que deixa a estampa e a cor da peça em primeiro plano.\n• Preto: plástico resistente que dá contraste e destaca as peças claras.\n• Prata: plástico resistente com visual moderno, que deixa a arara uniforme.\n\nMedidas: 77 cm de altura, 41 cm de largura e 9 mm de espessura.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-silhueta-prata-4241pt",
+  "anuncio": "cabide-silhueta-adulto",
+  "anuncio_nome": "Cabide Silhueta Adulto",
+  "cor": "Prata",
+  "variante3d": "Prata",
+  "nome": "Cabide Silhueta Adulto Prata",
+  "sku": "4241PT",
+  "kit": "",
+  "preco": "8,00",
+  "unidades": 1,
+  "preco_unit": "8,00",
+  "cats": ["cabides", "plastico", "plastico-prata", "silhuetas"],
+  "material": "Plástico resistente",
+  "galeria": ["", "-2", "-med"],
+  "modelo3d": "assets/3d/cabide-silhueta-adulto.glb",
+  "video": "assets/videos/cabide-silhueta-adulto.mp4",
+  "video_capa": "assets/videos/cabide-silhueta-adulto.webp",
+  "medidas": { "Altura": "77 cm", "Largura": "41 cm (na parte mais larga)", "Espessura": "9 mm" },
+  "indicado": "Biquíni, maiô, body, lingerie e moda fitness",
+  "desc": "O Cabide Silhueta Adulto tem o contorno do corpo feminino: o biquíni, o maiô, o body ou a lingerie ficam armados como se estivessem vestidos, e a cliente enxerga o caimento da peça ainda na arara, sem precisar ir ao provador.\n\nÉ o expositor padrão das lojas de moda praia, moda íntima e fitness. Funciona na arara comum, na parede ou na vitrine, sem nenhuma adaptação.\n\nEscolha a cor que combina com a sua loja:\n• Transparente: acrílico cristal que deixa a estampa e a cor da peça em primeiro plano.\n• Preto: plástico resistente que dá contraste e destaca as peças claras.\n• Prata: plástico resistente com visual moderno, que deixa a arara uniforme.\n\nMedidas: 77 cm de altura, 41 cm de largura e 9 mm de espessura.\nVendido por unidade."
+ }
+];

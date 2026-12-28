@@ -353,12 +353,249 @@ function paginaHTML(p) {
 </html>`;
 }
 
+/* ================================================================
+   ANÚNCIO PREMIUM (padrão do dono, 28/12/2026)
+   Um anúncio = uma página (p/<anuncio>.html) com TODAS as cores:
+   capa no fundo branco com 3D girável (model-viewer), foto de medidas,
+   vídeo do produto, seletor de cor que troca 3D, preço, SKU e sacola
+   sem recarregar. Cada cor continua sendo um item do catálogo (slug
+   próprio → sacola, feed e link antigo funcionam); p/<slug>.html de
+   cada cor vira um atalho para o anúncio já com a cor escolhida.
+   ================================================================ */
+const corSlug = (s) => String(s || '').toLowerCase().normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const ANUNCIOS = {};
+PRODUTOS.forEach((p) => {
+  if (p.anuncio) (ANUNCIOS[p.anuncio] = ANUNCIOS[p.anuncio] || []).push(p);
+});
+
+function avalDoAnuncio(vars) {
+  const lista = vars.map((v) => avalDe(v.sku)).filter((a, i, arr) => a && a.total && arr.indexOf(a) === i);
+  if (!lista.length) return null;
+  const total = lista.reduce((s, a) => s + a.total, 0);
+  const media = Math.round((lista.reduce((s, a) => s + a.media * a.total, 0) / total) * 10) / 10;
+  return { total, media, avaliacoes: [].concat(...lista.map((a) => a.avaliacoes || [])) };
+}
+
+const MV_SRC = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
+
+function paginaAnuncioHTML(id, vars) {
+  const p0 = vars[0];
+  const nome = p0.anuncio_nome || p0.nome;
+  const cat = [...p0.cats].reverse().find((c) => CAT_LABEL[c]) || p0.cats[0];
+  const url = `${SITE}/p/${id}.html`;
+  const foto = (v, suf) => `assets/products/${v.slug}${suf || ''}.webp?${VFOTO}`;
+  const descCurta = `${nome} em ${vars.map((v) => v.cor).join(', ').replace(/, ([^,]*)$/, ' e $1')}. ` +
+    String(p0.desc || '').replace(/\s+/g, ' ').slice(0, 120);
+  const precoNum = (v) => (v.preco_unit || '').replace(/\./g, '').replace(',', '.');
+  const zap = (v) => `https://wa.me/5511952300060?text=${encodeURIComponent(`Olá! Vi no site e tenho interesse no ${nome} na cor ${v.cor}${v.sku ? ' (SKU ' + v.sku + ')' : ''}. Pode me ajudar?`)}`;
+
+  const dados = {
+    nome, categoria: CAT_LABEL[cat] || cat,
+    variantes: vars.map((v) => ({
+      slug: v.slug, cor: v.cor, corSlug: corSlug(v.cor), variante: v.variante3d || v.cor,
+      sku: v.sku, preco: v.preco_unit, material: v.material || '',
+      foto: `../${foto(v)}`, med: `../${foto(v, '-med')}`,
+      uso: (v.galeria || []).includes('-2') ? `../${foto(v, '-2')}` : '', zap: zap(v),
+    })),
+  };
+
+  const aval = avalDoAnuncio(vars);
+  const jsonld = {
+    '@context': 'https://schema.org', '@type': 'ProductGroup',
+    name: nome, productGroupID: p0._base, url,
+    description: descCurta,
+    brand: { '@type': 'Brand', name: 'Universo dos Cabides' },
+    image: [].concat(...vars.map((v) => [`${SITE}/${foto(v)}`].concat((v.galeria || []).includes('-2') ? [`${SITE}/${foto(v, '-2')}`] : []))),
+    variesBy: ['https://schema.org/color'],
+    ...(aval ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: aval.media, reviewCount: aval.total } } : {}),
+    hasVariant: vars.map((v) => ({
+      '@type': 'Product', name: `${nome} ${v.cor}`, sku: v.sku, color: v.cor,
+      image: `${SITE}/${foto(v)}`,
+      offers: { '@type': 'Offer', priceCurrency: 'BRL', price: precoNum(v),
+        availability: 'https://schema.org/InStock', url: `${url}?cor=${corSlug(v.cor)}` },
+    })),
+  };
+
+  const meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const notaTopo = aval ? `
+        <a class="pp-nota" href="#avaliacoes">
+          <span class="pp-estrelas">${estrelas(aval.media)}</span>
+          <b>${String(aval.media).replace('.', ',')}</b>
+          <span>· ${aval.total} avaliações no Mercado Livre</span>
+        </a>` : '';
+  const blocoAval = aval ? `
+    <section class="pp-aval" id="avaliacoes" aria-label="Avaliações de compradores">
+      <h2>Avaliações de quem comprou</h2>
+      <div class="pp-aval-resumo">
+        <strong>${String(aval.media).replace('.', ',')}</strong>
+        <div><span class="pp-estrelas">${estrelas(aval.media)}</span>
+        <p>${aval.total} avaliações reais · importadas do Mercado Livre</p></div>
+      </div>
+      ${aval.avaliacoes.length ? `<div class="pp-aval-lista">
+        ${aval.avaliacoes.map((r) => {
+          const dt = r.date ? `${meses[parseInt(r.date.slice(5, 7), 10) - 1]}/${r.date.slice(0, 4)}` : '';
+          return `<figure class="pp-aval-item">
+          <span class="pp-estrelas">${estrelas(r.rate || 5)}</span>
+          <blockquote>${esc(r.content)}</blockquote>
+          <figcaption>Comprador verificado · Mercado Livre${dt ? ' · ' + dt : ''}</figcaption>
+        </figure>`; }).join('')}
+      </div>` : ''}
+    </section>` : '';
+
+  const ficha = [
+    ...Object.entries(p0.medidas || {}),
+    ['Cores', vars.map((v) => v.cor).join(', ').replace(/, ([^,]*)$/, ' e $1')],
+    ['Material', `<span id="anMaterial">${esc(p0.material || '')}</span>`],
+    ...(p0.indicado ? [['Indicado para', esc(p0.indicado)]] : []),
+    ['Venda', 'Por unidade'],
+  ];
+
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${esc(nome)} — ${esc(vars.map((v) => v.cor).join(', ').replace(/, ([^,]*)$/, ' e $1'))} | Universo dos Cabides</title>
+  <meta name="description" content="${esc(descCurta.slice(0, 158))}">
+  <link rel="canonical" href="${url}">
+  <meta property="og:title" content="${esc(nome)}">
+  <meta property="og:description" content="${esc(descCurta.slice(0, 158))}">
+  <meta property="og:image" content="${SITE}/${foto(p0)}">
+  <meta property="og:type" content="product">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261228d">
+  <link rel="icon" href="../assets/favicon-64.png" type="image/png">
+  <link rel="preload" href="../${p0.modelo3d}" as="fetch" type="model/gltf-binary" crossorigin>
+  <script type="module" src="${MV_SRC}"></script>
+  <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
+</head>
+<body class="pp-body">
+  <header class="pp-top">
+    <div class="container pp-top-inner">
+      <a href="../index.html" class="brand"><img src="../assets/logo-site.png" class="brand-logo" alt="Universo dos Cabides"></a>
+      <nav class="pp-nav">
+        <a href="../index.html#produtos">Catálogo</a>
+        <a href="../index.html#atacado">Atacado</a>
+        <a href="../index.html#sacola" class="pp-sacola" id="ppSacola">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1.2 11a2 2 0 01-2 1.8H9.2a2 2 0 01-2-1.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 016 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Sacola <span class="pp-badge" id="ppBadge" hidden>0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container pp-main">
+    <nav class="pp-crumbs" aria-label="Você está em">
+      <a href="../index.html">Início</a><span>/</span>
+      <a href="${CATEGORIAS[cat] ? `../c/${cat}.html` : '../index.html#produtos'}">${esc(CAT_LABEL[cat] || cat)}</a><span>/</span>
+      <b>${esc(nome)}</b>
+    </nav>
+
+    <div class="pp-grid">
+      <section class="pp-galeria an-galeria" aria-label="Produto em 3D, em uso, medidas e vídeo">
+        <div class="pp-palco an-palco">
+          ${p0.modelo3d ? `<model-viewer id="anMv" class="an-item" src="../${p0.modelo3d}" poster="../${foto(p0)}"
+            alt="${esc(nome)} em 3D: arraste para girar" variant-name="${esc(p0.variante3d || p0.cor)}"
+            camera-controls touch-action="pan-y" interaction-prompt="auto" interaction-prompt-threshold="2500"
+            camera-orbit="0deg 90deg 1.68m" min-camera-orbit="auto auto 0.45m" max-camera-orbit="auto auto 2.2m"
+            field-of-view="30deg" environment-image="neutral" exposure="1" shadow-intensity="0.45" shadow-softness="1"
+            auto-rotate-delay="0" rotation-per-second="28deg" loading="eager" reveal="auto"></model-viewer>
+          <span class="an-selo3d" id="anSelo3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>3D<span class="an-selo-mais"> · arraste para girar</span></span>
+          <button class="an-girar" id="anGirar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Girar 360°</span></button>` : ''}
+          <img id="anImg" class="an-item" src="../${foto(p0, '-med')}" alt="Medidas do ${esc(nome)}" hidden>
+          ${p0.video ? `<video id="anVideo" class="an-item" controls playsinline preload="none" poster="../${p0.video_capa}" hidden>
+            <source src="../${p0.video}" type="video/mp4">
+          </video>` : ''}
+        </div>
+        <div class="pp-thumbs an-thumbs">
+          ${p0.modelo3d ? `<button class="pp-thumb an-thumb is-on" data-tipo="3d" type="button" aria-label="Ver em 3D"><img id="anThumb3d" src="../${foto(p0)}" alt=""><span class="an-tag">3D</span></button>` : ''}
+          ${(p0.galeria || []).includes('-2') ? `<button class="pp-thumb an-thumb" data-tipo="uso" type="button" aria-label="Ver o cabide em uso"><img id="anThumbUso" src="../${foto(p0, '-2')}" alt="" loading="lazy"><span class="an-tag">Em uso</span></button>` : ''}
+          <button class="pp-thumb an-thumb" data-tipo="med" type="button" aria-label="Ver medidas"><img id="anThumbMed" src="../${foto(p0, '-med')}" alt="" loading="lazy"><span class="an-tag">Medidas</span></button>
+          ${p0.video ? `<button class="pp-thumb an-thumb" data-tipo="video" type="button" aria-label="Ver vídeo"><img src="../${p0.video_capa}" alt="" loading="lazy"><span class="an-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="an-tag">Vídeo</span></button>` : ''}
+        </div>
+      </section>
+
+      <section class="pp-info">
+        <span class="pp-cat" id="anCat">${esc(CAT_LABEL[cat] || cat)} · SKU ${esc(p0.sku)}</span>
+        <h1>${esc(nome)}</h1>${notaTopo}
+        <div class="pp-cores an-cores">
+          <span class="pp-rotulo">Cor: <b id="anCorNome">${esc(p0.cor)}</b></span>
+          <div class="pp-cores-chips">
+            ${vars.map((v, i) => `<button class="pp-cor an-cor${i === 0 ? ' is-on' : ''}" type="button" data-i="${i}" aria-pressed="${i === 0}"><img src="../${foto(v)}" alt=""><span>${esc(v.cor)}</span></button>`).join('\n            ')}
+          </div>
+        </div>
+        <div class="pp-preco"><strong id="anPreco">R$ ${p0.preco_unit}</strong><span>/ unidade</span></div>
+        <p class="pp-kit">Vendido por unidade.</p>
+        <div class="pp-acoes">
+          <div class="pp-qtd"><button id="ppMenos" aria-label="Diminuir" type="button">−</button><span id="ppQtd">1</span><button id="ppMais" aria-label="Aumentar" type="button">+</button></div>
+          <button class="pp-add" id="ppAdd" type="button" data-slug="${esc(p0.slug)}">Adicionar à sacola</button>
+        </div>
+        <a class="pp-whats" id="anZap" href="${zap(p0)}" target="_blank" rel="noopener">Prefere fechar pelo WhatsApp? Fala com a gente →</a>
+        ${SELOS}
+        <div class="pp-desc">
+          <h2>Descrição</h2>
+          <p>${esc(p0.desc || '')}</p>
+        </div>
+        <div class="an-ficha">
+          <h2>Ficha técnica</h2>
+          <dl>
+            ${ficha.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('\n            ')}
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    ${blocoAval}
+  </main>
+
+  <footer class="pp-foot">
+    <div class="container pp-foot-inner">
+      <span>© <span id="ano"></span> Universo dos Cabides · CNPJ 20.142.079/0005-26</span>
+      <span><a href="../sobre.html">Quem somos</a> · <a href="../envio.html">Envio</a> · <a href="../trocas.html">Trocas</a> · <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos</a></span>
+    </div>
+  </footer>
+
+  <div class="pp-toast" id="ppToast" hidden>Adicionado à sacola! <a href="../index.html#sacola">Ver sacola →</a></div>
+
+  <script id="anDados" type="application/json">${JSON.stringify(dados).replace(/</g, '\\u003c')}</script>
+  <script src="anuncio.js?v=20261228b"></script>
+</body>
+</html>`;
+}
+
+// atalho: p/<slug-da-cor>.html leva para o anúncio já com a cor escolhida
+function atalhoHTML(id, v) {
+  const destino = `${id}.html?cor=${corSlug(v.cor)}`;
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>${esc(v.anuncio_nome || v.nome)} ${esc(v.cor)} | Universo dos Cabides</title>
+  <link rel="canonical" href="${SITE}/p/${id}.html">
+  <meta name="robots" content="noindex, follow">
+  <meta http-equiv="refresh" content="0; url=${destino}">
+  <script>location.replace(${JSON.stringify(destino)} + location.hash);</script>
+</head>
+<body><a href="${destino}">Ver ${esc(v.nome)}</a></body>
+</html>`;
+}
+
 const dir = path.join(__dirname, '..', 'p');
 fs.mkdirSync(dir, { recursive: true });
 let n = 0;
 for (const p of PRODUTOS) {
+  if (p.anuncio) continue;
   fs.writeFileSync(path.join(dir, `${p.slug}.html`), paginaHTML(p));
   n++;
+}
+for (const [id, vars] of Object.entries(ANUNCIOS)) {
+  fs.writeFileSync(path.join(dir, `${id}.html`), paginaAnuncioHTML(id, vars));
+  n++;
+  vars.forEach((v) => fs.writeFileSync(path.join(dir, `${v.slug}.html`), atalhoHTML(id, v)));
 }
 
 /* ── páginas de categoria ── */
@@ -371,9 +608,9 @@ function categoriaHTML(cat, cfg) {
   const cards = grupos.map((p) => {
     const nCores = grupoDe(p).filter((v) => (v.cats || []).includes(cat)).length;
     return `
-        <a class="pp-rel-card" href="../p/${p.slug}.html">
+        <a class="pp-rel-card" href="../p/${p.anuncio ? `${p.anuncio}.html?cor=${corSlug(p.cor)}` : `${p.slug}.html`}">
           <span class="pp-rel-foto"><img src="../assets/products/${p.slug}.webp?${VFOTO}" alt="${esc(p.nome)}" loading="lazy"></span>
-          <span class="pp-rel-nome">${esc(p.nome)}${nCores > 1 ? ` <small class="cat-cores">${nCores} cores</small>` : ''}</span>
+          <span class="pp-rel-nome">${esc(p.anuncio_nome || p.nome)}${nCores > 1 ? ` <small class="cat-cores">${nCores} cores</small>` : ''}</span>
           <strong>${p.preco_unit ? 'R$ ' + p.preco_unit + ' /un' : 'Consulte'}</strong>
         </a>`;
   }).join('');
@@ -471,7 +708,8 @@ for (const [cat, cfg] of Object.entries(CATEGORIAS)) {
 const hoje = new Date().toISOString().slice(0, 10);
 const urls = [`${SITE}/`, `${SITE}/sobre.html`, `${SITE}/envio.html`, `${SITE}/trocas.html`]
   .concat(Object.keys(CATEGORIAS).map((c) => `${SITE}/c/${c}.html`))
-  .concat(PRODUTOS.map((p) => `${SITE}/p/${p.slug}.html`));
+  .concat(PRODUTOS.filter((p) => !p.anuncio).map((p) => `${SITE}/p/${p.slug}.html`))
+  .concat(Object.keys(ANUNCIOS).map((id) => `${SITE}/p/${id}.html`));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map((u) => `  <url><loc>${u}</loc><lastmod>${hoje}</lastmod></url>`).join('\n') + '\n</urlset>\n';
 fs.writeFileSync(path.join(__dirname, '..', 'sitemap.xml'), sitemap);

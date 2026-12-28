@@ -110,7 +110,9 @@ window.PRODUTOS.forEach((p) => {
   }
 });
 
-document.getElementById('prodCount').textContent = window.PRODUTOS.length;
+// conta ANÚNCIOS (as cores de um anúncio premium contam uma vez só)
+document.getElementById('prodCount').textContent =
+  new Set(window.PRODUTOS.map((p) => p.anuncio || p.slug)).size;
 
 /* ================================================================
    VARIAÇÕES DE COR — mesmo código de produto (prefixo numérico do SKU),
@@ -654,6 +656,13 @@ function pararApresentacao() {
 function abrirProduto(slug) {
   // Página de produto de verdade (p/<slug>.html): URL própria, SEO e link
   // compartilhável — o modal antigo fica de reserva se a página não existir.
+  // Anúncio premium (28/12/2026): as cores moram numa página só, p/<anuncio>.html?cor=…
+  const p = prodBySlug(slug);
+  if (p && p.anuncio) {
+    const cor = norm(p.cor || '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    location.href = `p/${p.anuncio}.html${cor ? '?cor=' + cor : ''}`;
+    return;
+  }
   location.href = `p/${slug}.html`;
   return;
 }
