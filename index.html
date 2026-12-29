@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261229a">
+  <link rel="stylesheet" href="css/style.css?v=20261229c">
   <link rel="icon" href="assets/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -110,72 +110,115 @@
     <section class="banner" aria-label="Destaques">
       <div class="banner-track" id="bannerTrack">
 
-        <!-- SLIDE 1 · CUPOM DE BOAS-VINDAS -->
-        <article class="banner-slide slide-wood">
-          <span class="slide-word" aria-hidden="true">CUPOM</span>
-          <div class="container banner-grid">
-            <div class="banner-copy">
-              <span class="banner-tag">Boas-vindas à Universo</span>
-              <h2>Sua primeira compra<br>tem <em>10% OFF</em>.</h2>
-              <p>Vale pra qualquer item do catálogo — do cabide avulso ao enxoval completo da loja. Aplica o cupom no carrinho e pronto.</p>
-              <div class="cupom-pill"><span>use o cupom</span><strong>PRIMEIRA10</strong></div>
-              <div class="banner-ctas">
-                <a href="#produtos" class="btn btn-dark">Escolher produtos</a>
-                <a href="#" class="btn btn-outline-dark" data-buy="minha primeira compra com o cupom PRIMEIRA10">Pedir pelo WhatsApp</a>
-              </div>
+        <article class="banner-slide slide-foto slide-fabrica" style="--fundo:#0b1424;--sobe:19vw">
+          <div class="slide-janela">
+            <div class="slide-cena">
+              <picture>
+                <source media="(max-width: 599px)" srcset="assets/banners/site-fabrica-celular.webp" width="900" height="1125">
+                <img src="assets/banners/site-fabrica.webp" width="2172" height="724" alt="Fábrica com injetoras, estoque de caixas e cabides prontos na bancada de expedição" loading="eager" fetchpriority="high">
+              </picture>
+              <a class="etiqueta " href="p/cabide-de-madeira-tradicional-marfim-4220mf.html" style="--x:46.5%;--y:51%;--mx:21%;--my:57%">Madeira marfim <b data-preco="4220MF">R$ 6,99</b></a>
+              <a class="etiqueta " href="p/cabide-silhueta-preto-4241pr.html" style="--x:78.5%;--y:21%;--mx:69%;--my:44%">Silhueta preta <b data-preco="4241PR">R$ 7,00</b></a>
+              <a class="etiqueta et-cima-cel" href="p/cabide-silhueta-de-acrilico-4241tr.html" style="--x:91%;--y:21%;--mx:78.5%;--my:77%">Silhueta transparente <b data-preco="4241TR">R$ 9,00</b></a>
             </div>
-            <div class="banner-visual">
-              <div class="banner-photo">
-                <img src="assets/products/velvet-triplo.webp" alt="Cabide de veludo" loading="eager">
+          </div>
+          <div class="container">
+            <div class="banner-copy">
+              <h2>Direto da nossa fábrica</h2>
+              <p>Produção e estoque próprios. Você compra de quem fabrica, e quanto mais leva, menos paga por peça.</p>
+              <div class="banner-ctas">
+                <a href="#produtos" class="btn btn-gold">Comprar agora</a>
+                <a href="#" class="btn btn-outline-light" data-buy="uma cotação de atacado para minha loja">Cotação de atacado</a>
               </div>
-              <span class="sticker sticker-navy st-1">10% OFF</span>
-              <span class="sticker sticker-white st-2">Em todo o catálogo</span>
+              <p class="banner-cupom">10% na primeira compra: cupom <b>PRIMEIRA10</b></p>
             </div>
           </div>
         </article>
 
-        <!-- SLIDE 2 · VELUDO -->
-        <article class="banner-slide slide-velvet">
-          <span class="slide-word" aria-hidden="true">VELUDO</span>
-          <div class="container banner-grid">
-            <div class="banner-copy">
-              <span class="banner-tag">Linha Veludo · a queridinha da arara</span>
-              <h2>O cabide que segura a peça.<br><em>E o cliente.</em></h2>
-              <p>Slim, antideslizante e bonito de vitrine. A partir de R$ 2,50 a unidade — leve quantas precisar.</p>
-              <div class="banner-ctas">
-                <a href="#produtos" class="btn btn-gold">Ver a linha veludo</a>
-                <a href="#" class="btn btn-outline-light" data-buy="os cabides de veludo">Pedir pelo WhatsApp</a>
-              </div>
+        <article class="banner-slide slide-foto slide-silhueta" style="--fundo:#f1c695;--sobe:0vw">
+          <div class="slide-janela">
+            <div class="slide-cena">
+              <picture>
+                <source media="(max-width: 599px)" srcset="assets/banners/site-silhueta-celular.webp" width="900" height="1125">
+                <img src="assets/banners/site-silhueta.webp" width="2172" height="724" alt="Maiô e biquíni em cabides silhueta transparente e preto" loading="lazy">
+              </picture>
+              <a class="etiqueta et-solta" href="p/cabide-silhueta-de-acrilico-4241tr.html" style="--x:47%;--y:50%;--mx:29%;--my:64%">Transparente <b data-preco="4241TR">R$ 9,00</b></a>
+              <a class="etiqueta et-solta" href="p/cabide-silhueta-preto-4241pr.html" style="--x:95.3%;--y:62.5%;--mx:72%;--my:64%">Preto <b data-preco="4241PR">R$ 7,00</b></a>
             </div>
-            <div class="banner-visual">
-              <div class="banner-photo">
-                <img src="assets/products/cabide-triplo-adulto-de-veludo-preto-kit-5-unid.webp" alt="Cabide triplo de veludo preto" loading="lazy">
+          </div>
+          <div class="container">
+            <div class="banner-copy">
+              <h2>O cabide que veste a peça</h2>
+              <p>Maiô, biquíni e lingerie armados no contorno do corpo, do jeito que a cliente quer ver.</p>
+              <div class="banner-ctas">
+                <a href="c/silhuetas.html" class="btn btn-dark">Ver os cabides silhueta</a>
               </div>
-              <span class="sticker sticker-gold st-1">DESDE R$ 2,50 /UN.</span>
-              <span class="sticker sticker-white st-2">★ 4,9 nas avaliações</span>
             </div>
           </div>
         </article>
 
-        <!-- SLIDE 3 · LOJISTA -->
-        <article class="banner-slide slide-pro">
-          <span class="slide-word" aria-hidden="true">ATACADO</span>
-          <div class="container banner-grid">
+        <article class="banner-slide slide-foto slide-madeira" style="--fundo:#20231a;--sobe:0vw">
+          <div class="slide-janela">
+            <div class="slide-cena">
+              <picture>
+                <source media="(max-width: 599px)" srcset="assets/banners/site-madeira-celular.webp" width="900" height="1125">
+                <img src="assets/banners/site-madeira.webp" width="2172" height="724" alt="Blazer, camisa, vestido e paletó em cabides de madeira" loading="lazy">
+              </picture>
+              <a class="etiqueta et-cima-pc" href="p/cabide-de-madeira-tradicional-marfim-4220mf.html" style="--x:54%;--y:60%;--mx:38%;--my:19.5%">Madeira marfim <b data-preco="4220MF">R$ 6,99</b></a>
+              <a class="etiqueta et-cima-pc" href="p/cabide-de-madeira-com-barra-preto-4221pr.html" style="--x:79.7%;--y:60%;--mx:80%;--my:19.5%">Preto com barra <b data-preco="4221PR">R$ 7,99</b></a>
+            </div>
+          </div>
+          <div class="container">
             <div class="banner-copy">
-              <span class="banner-tag banner-tag-gold">Para lojistas</span>
-              <h2>Atacado de verdade, <em>direto do estoque</em>.</h2>
-              <p>Preço por unidade, nota fiscal e despacho em até 24h. Monte o enxoval completo: cabides, araras, bustos e manequins.</p>
+              <h2>Sua arara com cara de marca</h2>
+              <p>Cabide de madeira com gancho cromado: o ombro assenta e a peça parece mais cara. A partir de <b data-preco="4220MF">R$ 6,99</b>.</p>
               <div class="banner-ctas">
-                <a href="#" class="btn btn-gold" data-buy="atacado para montar minha loja">Falar com a equipe</a>
-                <a href="#atacado" class="btn btn-outline-light">Como funciona</a>
+                <a href="p/cabide-de-madeira-tradicional-marfim-4220mf.html" class="btn btn-gold">Comprar cabide de madeira</a>
+              </div>
+              <p class="banner-cupom">10% na primeira compra: cupom <b>PRIMEIRA10</b></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="banner-slide slide-foto slide-importacao" style="--fundo:#0b1424;--sobe:10vw">
+          <div class="slide-janela">
+            <div class="slide-cena">
+              <picture>
+                <source media="(max-width: 599px)" srcset="assets/banners/site-importacao-celular.webp" width="900" height="1125">
+                <img src="assets/banners/site-importacao.webp" width="2172" height="724" alt="Equipe descarregando contêiner de mercadoria importada" loading="lazy">
+              </picture>
+            </div>
+          </div>
+          <div class="container">
+            <div class="banner-copy">
+              <h2>Importação direta</h2>
+              <p>O contêiner chega na nossa porta cheio de novidade: caixas de presente, bustos e expositores de joias para a sua vitrine.</p>
+              <div class="banner-ctas">
+                <a href="#" class="btn btn-gold" data-buy="as novidades importadas (caixas de presente, bustos e expositores de joias)">Pedir as novidades</a>
               </div>
             </div>
-            <div class="banner-visual">
-              <div class="banner-photo">
-                <img src="assets/products/arara-vintage-simples-pm-dourado.webp" alt="Arara vintage dourada" loading="lazy">
+          </div>
+        </article>
+
+        <article class="banner-slide slide-foto slide-loja" style="--fundo:#12234b;--sobe:19vw">
+          <div class="slide-janela">
+            <div class="slide-cena">
+              <picture>
+                <source media="(max-width: 599px)" srcset="assets/banners/site-loja-celular.webp" width="900" height="1125">
+                <img src="assets/banners/site-loja.webp" width="2172" height="724" alt="Lojista arrumando um vestido na arara da boutique" loading="lazy">
+              </picture>
+              <a class="etiqueta " href="p/cabide-de-madeira-tradicional-marfim-4220mf.html" style="--x:39%;--y:11%;--mx:15%;--my:29%">Madeira marfim <b data-preco="4220MF">R$ 6,99</b></a>
+              <a class="etiqueta et-cima" href="p/cabide-silhueta-preto-4241pr.html" style="--x:81%;--y:53%;--mx:66%;--my:46%">Silhueta preta <b data-preco="4241PR">R$ 7,00</b></a>
+            </div>
+          </div>
+          <div class="container">
+            <div class="banner-copy">
+              <h2>A loja que dá vontade de entrar</h2>
+              <p>Araras, manequins, bustos e cabides para montar a sua ou renovar a vitrine.</p>
+              <div class="banner-ctas">
+                <a href="#" class="btn btn-gold" data-buy="produtos para montar minha loja">Montar minha loja</a>
+                <a href="#categorias" class="btn btn-outline-light">Ver as linhas</a>
               </div>
-              <span class="sticker sticker-gold st-1">DESPACHO EM 24H</span>
-              <span class="sticker sticker-white st-2">Nota fiscal em tudo</span>
             </div>
           </div>
         </article>
@@ -542,6 +585,6 @@
 
   <script src="js/produtos.js?v=20261229a"></script>
   <script src="js/produtos-araras.js?v=20260813a"></script>
-  <script src="js/main.js?v=20261229a"></script>
+  <script src="js/main.js?v=20261229c"></script>
 </body>
 </html>

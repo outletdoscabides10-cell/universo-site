@@ -1053,6 +1053,12 @@ document.querySelectorAll('[data-filter-jump]').forEach((cardLink) => {
 /* ================================================================
    Carrossel de banners (scroll-snap + autoplay + slide ativo)
    ================================================================ */
+// etiquetas do banner: o preço vem sempre do catálogo
+document.querySelectorAll('[data-preco]').forEach((el) => {
+  const p = window.PRODUTOS.find((x) => x.sku === el.dataset.preco);
+  if (p) el.textContent = 'R$ ' + p.preco;
+});
+
 const track = document.getElementById('bannerTrack');
 const slides = [...track.children];
 const dotsWrap = document.getElementById('bannerDots');
