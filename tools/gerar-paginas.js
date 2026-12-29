@@ -473,7 +473,8 @@ function paginaAnuncioHTML(id, vars) {
   <link rel="stylesheet" href="../css/style.css?v=20261228f">
   <link rel="icon" href="../assets/favicon-64.png" type="image/png">
   <link rel="preload" href="../${p0.modelo3d}" as="fetch" type="model/gltf-binary" crossorigin>
-  <script type="module" src="${MV_SRC}"></script>
+  <script type="module" src="${MV_SRC}"></script>${/^cabide-silhueta/.test(p0.anuncio) ? `
+  <script src="../js/cristal.js?v=20261229" defer></script>` : ''}
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
 <body class="pp-body">
@@ -504,8 +505,8 @@ function paginaAnuncioHTML(id, vars) {
           ${p0.modelo3d ? `<model-viewer id="anMv" class="an-item" src="../${p0.modelo3d}" poster="../${foto(p0)}"
             alt="${esc(nome)} em 3D: arraste para girar" variant-name="${esc(p0.variante3d || p0.cor)}"
             camera-controls touch-action="pan-y" interaction-prompt="auto" interaction-prompt-threshold="2500"
-            camera-orbit="${esc(p0.camera3d || '0deg 90deg 1.68m')}" min-camera-orbit="auto auto 0.45m" max-camera-orbit="auto auto 2.2m"
-            field-of-view="30deg" environment-image="neutral" exposure="1" shadow-intensity="0.45" shadow-softness="1"
+            camera-orbit="${esc((p0.camera3d || '0deg 90deg 1.68m').replace(/^\S+ \S+/, a => /^cabide-silhueta/.test(p0.anuncio) ? '0deg 90deg' : a))}" min-camera-orbit="auto auto 0.45m" max-camera-orbit="auto auto 2.2m"
+            field-of-view="30deg" environment-image="${/^cabide-silhueta/.test(p0.anuncio) ? '../assets/3d/estudio.hdr' : 'neutral'}" exposure="1" shadow-intensity="${/^cabide-silhueta/.test(p0.anuncio) ? '0' : '0.45'}" shadow-softness="1"
             auto-rotate-delay="0" rotation-per-second="28deg" loading="eager" reveal="auto"></model-viewer>
           <span class="an-selo3d" id="anSelo3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>3D<span class="an-selo-mais"> · arraste para girar</span></span>
           <button class="an-girar" id="anGirar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Girar 360°</span></button>` : ''}
