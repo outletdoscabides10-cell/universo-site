@@ -115,13 +115,13 @@ const CATEGORIAS = {
     h1: 'Cabide de madeira: peso de loja boa',
     intro: [
       'Cabide de madeira é o que separa arara de loja de arara de bazar. O peso e o acabamento transmitem valor antes mesmo de a cliente tocar na peça — e a estrutura maciça aguenta casaco, alfaiataria e jeans sem envergar.',
-      'A linha cobre marfim, branco, preto e tons de madeira natural, com versões lisas, com barra pra calça, com presilhas e com silicone antideslize nos ombros. Ganchos cromados, dourados e rosé pra combinar com o metal das araras.',
+      'São 3 modelos com o mesmo corpo de madeira e gancho cromado: o tradicional, o com barra para dobrar a calça ou a saia, e o com presilhas para prender saia, calça ou bermuda. Todos em preto, marfim (madeira natural clara) e branco.',
     ],
     faq: [
       ['Por que usar cabide de madeira na loja?', 'Percepção de valor: a mesma peça exposta em cabide de madeira "vale mais" aos olhos da cliente do que em cabide fino de arame. Além disso a estrutura maciça não enverga com casacos e peças estruturadas.'],
-      ['Qual a diferença entre as versões com barra, presilha e silicone?', 'Barra serve pra calça e lenço; presilhas seguram saia e biquíni pela cintura; o friso de silicone nos ombros impede alça e decote grande de escorregar. O modelo liso é o coringa pra camisa e vestido.'],
-      ['Quais cores combinam com minha loja?', 'Marfim e branco pra loja clara e feminina; preto pra visual premium; madeira natural pra rústico e masculino. O gancho (cromado, dourado ou rosé) pode seguir o metal das suas araras.'],
-      ['Vendem por unidade?', 'Sim, todos por unidade, com desconto progressivo por quantidade indicado em cada página.'],
+      ['Qual a diferença entre o tradicional, o com barra e o com presilhas?', 'O tradicional é o coringa para blusa, camisa, vestido e casaco, e tem entalhes nas pontas para peças de alça. O com barra tem uma barra de madeira embaixo para dobrar a calça ou a saia junto da peça de cima. O com presilhas tem uma barra de metal com duas presilhas para prender saia, calça ou bermuda pelo cós.'],
+      ['Quais cores combinam com minha loja?', 'Branco para loja clara e feminina; preto para visual premium; marfim, a madeira natural clara, para um ar mais aconchegante. O gancho é cromado nos três modelos.'],
+      ['Vendem por unidade?', 'Sim, todos vendidos por unidade.'],
     ],
   },
   acrilico: {
@@ -275,7 +275,7 @@ function paginaHTML(p) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20260831f">
+  <link rel="stylesheet" href="../css/style.css?v=20261229a">
   <link rel="icon" href="../assets/favicon-64.png" type="image/png">
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
@@ -386,19 +386,36 @@ function paginaAnuncioHTML(id, vars) {
   const cat = [...p0.cats].reverse().find((c) => CAT_LABEL[c]) || p0.cats[0];
   const url = `${SITE}/p/${id}.html`;
   const foto = (v, suf) => `assets/products/${v.slug}${suf || ''}.webp?${VFOTO}`;
-  const descCurta = `${nome} em ${vars.map((v) => v.cor).join(', ').replace(/, ([^,]*)$/, ' e $1')}. ` +
+  // 2ª dimensão (28/12/2026): anúncio com `modelo` além da cor
+  // (ex.: Cabide de Madeira tradicional / com barra / com presilhas × 3 cores)
+  const temModelo = vars.some((v) => v.modelo);
+  const unicos = (k) => vars.map((v) => v[k]).filter((x, i, a) => x && a.indexOf(x) === i);
+  const cores = unicos('cor');
+  const modelos = temModelo ? unicos('modelo') : [];
+  const listaE = (arr) => arr.join(', ').replace(/, ([^,]*)$/, ' e $1');
+  const qs = (v) => (temModelo ? `?modelo=${corSlug(v.modelo)}&cor=${corSlug(v.cor)}` : `?cor=${corSlug(v.cor)}`);
+  const descCurta = (temModelo
+    ? `${nome}: ${listaE(modelos)}, em ${listaE(cores)}. `
+    : `${nome} em ${vars.map((v) => v.cor).join(', ').replace(/, ([^,]*)$/, ' e $1')}. `) +
     String(p0.desc || '').replace(/\s+/g, ' ').slice(0, 120);
   const precoNum = (v) => (v.preco_unit || '').replace(/\./g, '').replace(',', '.');
-  const zap = (v) => `https://wa.me/5511952300060?text=${encodeURIComponent(`Olá! Vi no site e tenho interesse no ${nome} na cor ${v.cor}${v.sku ? ' (SKU ' + v.sku + ')' : ''}. Pode me ajudar?`)}`;
+  const zap = (v) => `https://wa.me/5511952300060?text=${encodeURIComponent(`Olá! Vi no site e tenho interesse no ${nome}${temModelo ? ' ' + String(v.modelo || '').toLowerCase() : ''} na cor ${v.cor}${v.sku ? ' (SKU ' + v.sku + ')' : ''}. Pode me ajudar?`)}`;
 
   const dados = {
     nome, categoria: CAT_LABEL[cat] || cat,
-    variantes: vars.map((v) => ({
+    variantes: vars.map((v) => Object.assign({
       slug: v.slug, cor: v.cor, corSlug: corSlug(v.cor), variante: v.variante3d || v.cor,
       sku: v.sku, preco: v.preco_unit, material: v.material || '',
       foto: `../${foto(v)}`, med: `../${foto(v, '-med')}`,
       uso: (v.galeria || []).includes('-2') ? `../${foto(v, '-2')}` : '', zap: zap(v),
-    })),
+    }, temModelo ? {
+      modelo: v.modelo, modeloSlug: corSlug(v.modelo), modelo3d: v.modelo3d ? `../${v.modelo3d}` : '',
+      medidas: v.medidas || {}, indicado: v.indicado || '',
+    } : {})),
+    ...(temModelo ? {
+      modelos: modelos.map((m) => ({ nome: m, slug: corSlug(m) })),
+      cores: cores.map((c) => ({ nome: c, slug: corSlug(c) })),
+    } : {}),
   };
 
   // foto em uso: a cor que não tiver a sua esconde a miniatura (p/anuncio.js)
@@ -407,17 +424,18 @@ function paginaAnuncioHTML(id, vars) {
   const aval = avalDoAnuncio(vars);
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'ProductGroup',
-    name: nome, productGroupID: p0._base, url,
+    name: nome, productGroupID: temModelo ? id : p0._base, url,
     description: descCurta,
     brand: { '@type': 'Brand', name: 'Universo dos Cabides' },
     image: [].concat(...vars.map((v) => [`${SITE}/${foto(v)}`].concat((v.galeria || []).includes('-2') ? [`${SITE}/${foto(v, '-2')}`] : []))),
     variesBy: ['https://schema.org/color'],
     ...(aval ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: aval.media, reviewCount: aval.total } } : {}),
     hasVariant: vars.map((v) => ({
-      '@type': 'Product', name: `${nome} ${v.cor}`, sku: v.sku, color: v.cor,
+      '@type': 'Product', name: temModelo ? v.nome : `${nome} ${v.cor}`, sku: v.sku, color: v.cor,
+      ...(temModelo ? { model: v.modelo } : {}),
       image: `${SITE}/${foto(v)}`,
       offers: { '@type': 'Offer', priceCurrency: 'BRL', price: precoNum(v),
-        availability: 'https://schema.org/InStock', url: `${url}?cor=${corSlug(v.cor)}` },
+        availability: 'https://schema.org/InStock', url: `${url}${qs(v)}` },
     })),
   };
 
@@ -448,19 +466,46 @@ function paginaAnuncioHTML(id, vars) {
     </section>` : '';
 
   const ficha = [
-    ...Object.entries(p0.medidas || {}),
-    ['Cores', vars.map((v) => v.cor).join(', ').replace(/, ([^,]*)$/, ' e $1')],
+    ...Object.entries(p0.medidas || {}).map(([k, v]) => (temModelo ? [k, esc(v), ' data-f="med"'] : [k, v])),
+    ...(temModelo ? [['Modelos', esc(listaE(modelos))]] : []),
+    ['Cores', temModelo ? esc(listaE(cores)) : vars.map((v) => v.cor).join(', ').replace(/, ([^,]*)$/, ' e $1')],
     ['Material', `<span id="anMaterial">${esc(p0.material || '')}</span>`],
-    ...(p0.indicado ? [['Indicado para', esc(p0.indicado)]] : []),
+    ...(p0.indicado ? [['Indicado para', temModelo ? `<span id="anIndicado">${esc(p0.indicado)}</span>` : esc(p0.indicado)]] : []),
     ['Venda', 'Por unidade'],
   ];
+
+  // com modelo, o 3D que abre depende de ?modelo= — pré-carrega o arquivo certo
+  // (um <link> fixo baixaria o do 1º modelo à toa quando o link pede outro)
+  const preload3dPorModelo = () => {
+    const glb = {};
+    modelos.forEach((m) => {
+      const v = vars.find((x) => x.modelo === m && x.modelo3d);
+      if (v) glb[corSlug(m)] = `../${v.modelo3d}`;
+    });
+    return `<script>(function(){var g=${JSON.stringify(glb)},m=new URLSearchParams(location.search).get('modelo'),` +
+      `l=document.createElement('link');l.rel='preload';l.as='fetch';l.type='model/gltf-binary';l.crossOrigin='anonymous';` +
+      `l.href=g[m]||${JSON.stringify(`../${p0.modelo3d}`)};document.head.appendChild(l);})();</script>`;
+  };
+
+  // seletor de modelo (só quando há modelo): cada chip mostra a capa do modelo na cor atual
+  const capaDe = (modelo, cor) => vars.find((x) => x.modelo === modelo && x.cor === cor) || vars.find((x) => x.modelo === modelo) || vars.find((x) => x.cor === cor);
+  const blocoModelo = temModelo ? `
+        <div class="pp-cores an-cores an-modelos">
+          <span class="pp-rotulo">Modelo: <b id="anModeloNome">${esc(p0.modelo)}</b></span>
+          <div class="pp-cores-chips">
+            ${modelos.map((m) => `<button class="pp-cor an-mod${m === p0.modelo ? ' is-on' : ''}" type="button" data-m="${corSlug(m)}" aria-pressed="${m === p0.modelo}"><img src="../${foto(capaDe(m, p0.cor))}" alt=""><span>${esc(m)}</span></button>`).join('\n            ')}
+          </div>
+        </div>` : '';
+  const chipsCor = temModelo
+    ? cores.map((c) => `<button class="pp-cor an-cor${c === p0.cor ? ' is-on' : ''}" type="button" data-c="${corSlug(c)}" aria-pressed="${c === p0.cor}"><img src="../${foto(capaDe(p0.modelo, c))}" alt=""><span>${esc(c)}</span></button>`).join('\n            ')
+    : vars.map((v, i) => `<button class="pp-cor an-cor${i === 0 ? ' is-on' : ''}" type="button" data-i="${i}" aria-pressed="${i === 0}"><img src="../${foto(v)}" alt=""><span>${esc(v.cor)}</span></button>`).join('\n            ');
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${esc(nome)} — ${esc(vars.map((v) => v.cor).join(', ').replace(/, ([^,]*)$/, ' e $1'))} | Universo dos Cabides</title>
+  <title>${temModelo ? `${esc(nome)} ${esc(listaE(modelos.map((m) => m.toLowerCase())))} — ${esc(listaE(cores))}` : `${esc(nome)} — ${esc(vars.map((v) => v.cor).join(', ').replace(/, ([^,]*)$/, ' e $1'))}`} | Universo dos Cabides</title>
   <meta name="description" content="${esc(descCurta.slice(0, 158))}">
   <link rel="canonical" href="${url}">
   <meta property="og:title" content="${esc(nome)}">
@@ -470,9 +515,9 @@ function paginaAnuncioHTML(id, vars) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20261228f">
+  <link rel="stylesheet" href="../css/style.css?v=20261229a">
   <link rel="icon" href="../assets/favicon-64.png" type="image/png">
-  <link rel="preload" href="../${p0.modelo3d}" as="fetch" type="model/gltf-binary" crossorigin>
+  ${temModelo ? preload3dPorModelo() : `<link rel="preload" href="../${p0.modelo3d}" as="fetch" type="model/gltf-binary" crossorigin>`}
   <script type="module" src="${MV_SRC}"></script>${/^cabide-silhueta/.test(p0.anuncio) ? `
   <script src="../js/cristal.js?v=20261229" defer></script>` : ''}
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
@@ -506,7 +551,7 @@ function paginaAnuncioHTML(id, vars) {
             alt="${esc(nome)} em 3D: arraste para girar" variant-name="${esc(p0.variante3d || p0.cor)}"
             camera-controls touch-action="pan-y" interaction-prompt="auto" interaction-prompt-threshold="2500"
             camera-orbit="${esc((p0.camera3d || '0deg 90deg 1.68m').replace(/^\S+ \S+/, a => /^cabide-silhueta/.test(p0.anuncio) ? '0deg 90deg' : a))}" min-camera-orbit="auto auto 0.45m" max-camera-orbit="auto auto 2.2m"
-            field-of-view="30deg" environment-image="${/^cabide-silhueta/.test(p0.anuncio) ? '../assets/3d/estudio.hdr' : 'neutral'}" exposure="1" shadow-intensity="${/^cabide-silhueta/.test(p0.anuncio) ? '0' : '0.45'}" shadow-softness="1"
+            field-of-view="30deg" environment-image="${/^cabide-silhueta/.test(p0.anuncio) ? '../assets/3d/estudio.hdr' : 'neutral'}" exposure="1" shadow-intensity="0" shadow-softness="1"
             auto-rotate-delay="0" rotation-per-second="28deg" loading="eager" reveal="auto"></model-viewer>
           <span class="an-selo3d" id="anSelo3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>3D<span class="an-selo-mais"> · arraste para girar</span></span>
           <button class="an-girar" id="anGirar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Girar 360°</span></button>` : ''}
@@ -525,11 +570,11 @@ function paginaAnuncioHTML(id, vars) {
 
       <section class="pp-info">
         <span class="pp-cat" id="anCat">${esc(CAT_LABEL[cat] || cat)} · SKU ${esc(p0.sku)}</span>
-        <h1>${esc(nome)}</h1>${notaTopo}
+        <h1>${esc(nome)}</h1>${notaTopo}${blocoModelo}
         <div class="pp-cores an-cores">
           <span class="pp-rotulo">Cor: <b id="anCorNome">${esc(p0.cor)}</b></span>
           <div class="pp-cores-chips">
-            ${vars.map((v, i) => `<button class="pp-cor an-cor${i === 0 ? ' is-on' : ''}" type="button" data-i="${i}" aria-pressed="${i === 0}"><img src="../${foto(v)}" alt=""><span>${esc(v.cor)}</span></button>`).join('\n            ')}
+            ${chipsCor}
           </div>
         </div>
         <div class="pp-preco"><strong id="anPreco">R$ ${p0.preco_unit}</strong><span>/ unidade</span></div>
@@ -546,8 +591,8 @@ function paginaAnuncioHTML(id, vars) {
         </div>
         <div class="an-ficha">
           <h2>Ficha técnica</h2>
-          <dl>
-            ${ficha.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('\n            ')}
+          <dl${temModelo ? ' id="anFicha"' : ''}>
+            ${ficha.map(([k, v, a]) => `<div${a || ''}><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('\n            ')}
           </dl>
         </div>
       </section>
@@ -566,25 +611,25 @@ function paginaAnuncioHTML(id, vars) {
   <div class="pp-toast" id="ppToast" hidden>Adicionado à sacola! <a href="../index.html#sacola">Ver sacola →</a></div>
 
   <script id="anDados" type="application/json">${JSON.stringify(dados).replace(/</g, '\\u003c')}</script>
-  <script src="anuncio.js?v=20261228c"></script>
+  <script src="anuncio.js?v=20261228d"></script>
 </body>
 </html>`;
 }
 
 // atalho: p/<slug-da-cor>.html leva para o anúncio já com a cor escolhida
 function atalhoHTML(id, v) {
-  const destino = `${id}.html?cor=${corSlug(v.cor)}`;
+  const destino = `${id}.html${v.modelo ? `?modelo=${corSlug(v.modelo)}&cor=${corSlug(v.cor)}` : `?cor=${corSlug(v.cor)}`}`;
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>${esc(v.anuncio_nome || v.nome)} ${esc(v.cor)} | Universo dos Cabides</title>
+  <title>${v.modelo ? esc(v.nome) : `${esc(v.anuncio_nome || v.nome)} ${esc(v.cor)}`} | Universo dos Cabides</title>
   <link rel="canonical" href="${SITE}/p/${id}.html">
   <meta name="robots" content="noindex, follow">
-  <meta http-equiv="refresh" content="0; url=${destino}">
+  <meta http-equiv="refresh" content="0; url=${esc(destino)}">
   <script>location.replace(${JSON.stringify(destino)} + location.hash);</script>
 </head>
-<body><a href="${destino}">Ver ${esc(v.nome)}</a></body>
+<body><a href="${esc(destino)}">Ver ${esc(v.nome)}</a></body>
 </html>`;
 }
 
@@ -605,19 +650,30 @@ for (const [id, vars] of Object.entries(ANUNCIOS)) {
 /* ── páginas de categoria ── */
 function categoriaHTML(cat, cfg) {
   const prods = PRODUTOS.filter((p) => (p.cats || []).includes(cat));
-  const grupos = prods.filter((p, i, arr) => arr.findIndex((x) => x._base === p._base) === i);
+  const chave = (p) => p.anuncio || p._base;   // anúncio premium = um card só (todas as cores/modelos)
+  const grupos = prods.filter((p, i, arr) => arr.findIndex((x) => chave(x) === chave(p)) === i);
+  const membrosDe = (p) => (p.anuncio ? prods.filter((v) => v.anuncio === p.anuncio) : grupoDe(p).filter((v) => (v.cats || []).includes(cat)));
+  const nModelosDe = (p) => new Set(membrosDe(p).map((v) => v.modelo).filter(Boolean)).size;
   const precos = prods.map((p) => parseFloat((p.preco_unit || '').replace(/\./g, '').replace(',', '.'))).filter((v) => v > 0);
   const aPartir = precos.length ? Math.min(...precos).toFixed(2).replace('.', ',') : null;
 
   const cards = grupos.map((p) => {
-    const nCores = grupoDe(p).filter((v) => (v.cats || []).includes(cat)).length;
+    const nCores = membrosDe(p).length;
+    const nModelos = nModelosDe(p);
+    const selo = nModelos > 1 ? `${nModelos} modelos` : (nCores > 1 ? `${nCores} cores` : '');
+    const destino = p.anuncio
+      ? `${p.anuncio}.html${p.modelo ? `?modelo=${corSlug(p.modelo)}&amp;cor=${corSlug(p.cor)}` : `?cor=${corSlug(p.cor)}`}`
+      : `${p.slug}.html`;
     return `
-        <a class="pp-rel-card" href="../p/${p.anuncio ? `${p.anuncio}.html?cor=${corSlug(p.cor)}` : `${p.slug}.html`}">
+        <a class="pp-rel-card" href="../p/${destino}">
           <span class="pp-rel-foto"><img src="../assets/products/${p.slug}.webp?${VFOTO}" alt="${esc(p.nome)}" loading="lazy"></span>
-          <span class="pp-rel-nome">${esc(p.anuncio_nome || p.nome)}${nCores > 1 ? ` <small class="cat-cores">${nCores} cores</small>` : ''}</span>
+          <span class="pp-rel-nome">${esc(p.anuncio_nome || p.nome)}${selo ? ` <small class="cat-cores">${selo}</small>` : ''}</span>
           <strong>${p.preco_unit ? 'R$ ' + p.preco_unit + ' /un' : 'Consulte'}</strong>
         </a>`;
   }).join('');
+
+  // conta modelos de verdade: um anúncio com 3 modelos vale 3
+  const nTotalModelos = grupos.reduce((t, p) => t + Math.max(1, nModelosDe(p)), 0);
 
   const outras = Object.entries(CATEGORIAS).filter(([c]) => c !== cat)
     .map(([c, o]) => `<a href="${c}.html">${esc(CAT_LABEL[c] || o.titulo)}</a>`).join('\n        ');
@@ -643,7 +699,7 @@ function categoriaHTML(cat, cfg) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20260831g">
+  <link rel="stylesheet" href="../css/style.css?v=20261229a">
   <link rel="icon" href="../assets/favicon-64.png" type="image/png">
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
@@ -667,7 +723,7 @@ function categoriaHTML(cat, cfg) {
 
     <section class="cat-hero">
       <h1>${esc(cfg.h1)}</h1>
-      ${aPartir ? `<p class="cat-apartir">${grupos.length} modelos · a partir de <strong>R$ ${aPartir}</strong> a unidade</p>` : ''}
+      ${aPartir ? `<p class="cat-apartir">${nTotalModelos} ${nTotalModelos === 1 ? 'modelo' : 'modelos'} · a partir de <strong>R$ ${aPartir}</strong> a unidade</p>` : ''}
       ${cfg.intro.map((t) => `<p>${esc(t)}</p>`).join('\n      ')}
     </section>
 

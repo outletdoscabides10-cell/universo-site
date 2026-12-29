@@ -34,11 +34,19 @@ for (const p of PRODUTOS) {
   const foto = path.join(RAIZ, 'assets/products', `${p.slug}.webp`);
   if (!fs.existsSync(foto)) continue;
   // anúncio premium (28/12/2026): as cores moram numa página só → link já com ?cor=
-  const cor = String(p.cor || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  // (anúncio com modelo, ex. Cabide de Madeira → ?modelo=…&cor=…)
+  const slugDe = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const cor = slugDe(p.cor);
+  const modelo = slugDe(p.modelo);
   const pagina = path.join(RAIZ, 'p', `${p.anuncio || p.slug}.html`);
   if (!fs.existsSync(pagina)) continue;
-  const link = p.anuncio ? `${SITE}/p/${p.anuncio}.html${cor ? '?cor=' + cor : ''}` : `${SITE}/p/${p.slug}.html`;
+  const qs = [modelo ? 'modelo=' + modelo : '', cor ? 'cor=' + cor : ''].filter(Boolean).join('&');
+  const link = p.anuncio ? `${SITE}/p/${p.anuncio}.html${qs ? '?' + qs : ''}` : `${SITE}/p/${p.slug}.html`;
+  // Merchant Center: dentro de um item_group_id as variantes só podem diferir por
+  // cor/tamanho/material/estampa — "modelo" não é atributo de variante, então
+  // cada modelo vira um grupo próprio (as cores dele)
+  const grupo = p.anuncio ? (modelo ? `${p.anuncio}-${modelo}` : p.anuncio) : '';
 
   const valor = preco.replace(/\./g, '').replace(',', '.');
   const titulo = p.kit ? `${p.nome} ${p.kit}` : p.nome;
@@ -59,7 +67,7 @@ ${extras ? extras + '\n' : ''}  <g:price>${valor} BRL</g:price>
   <g:brand>Universo dos Cabides</g:brand>
   <g:identifier_exists>no</g:identifier_exists>
   <g:mpn>${esc(p.sku || p.slug)}</g:mpn>
-${p.anuncio ? `  <g:item_group_id>${esc(p.anuncio)}</g:item_group_id>\n` : ''}${p.cor ? `  <g:color>${esc(p.cor)}</g:color>\n` : ''}${(p.cats || []).includes('araras') ? `  <g:shipping><g:country>BR</g:country><g:price>149.90 BRL</g:price></g:shipping>\n` : ''}</item>`);
+${grupo ? `  <g:item_group_id>${esc(grupo)}</g:item_group_id>\n` : ''}${p.cor ? `  <g:color>${esc(p.cor)}</g:color>\n` : ''}${(p.cats || []).includes('araras') ? `  <g:shipping><g:country>BR</g:country><g:price>149.90 BRL</g:price></g:shipping>\n` : ''}</item>`);
 }
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

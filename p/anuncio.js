@@ -1,7 +1,10 @@
 /* Página de ANÚNCIO no padrão premium (28/12/2026): capa 3D girável, medidas,
    vídeo e as cores na mesma página. A cor escolhida troca o 3D, a foto de
    medidas, o preço, o SKU e o item que vai para a sacola (univ_cart, a mesma
-   do site). ?cor=preto na URL já abre na cor certa. */
+   do site). ?cor=preto na URL já abre na cor certa.
+   Anúncio com MODELO (ex.: Cabide de Madeira): dois seletores, modelo e cor;
+   ?modelo=com-barra&cor=preto abre na combinação certa. Trocar de modelo
+   troca o arquivo 3D, as medidas e o "Indicado para" da ficha. */
 (function () {
   var ano = document.getElementById('ano');
   if (ano) ano.textContent = new Date().getFullYear();
@@ -83,14 +86,50 @@
     });
   }
 
-  /* ---------------- variações de cor ---------------- */
+  /* ---------------- variações de cor (e de modelo) ---------------- */
   var chips = [].slice.call(document.querySelectorAll('.an-cor'));
+  var modChips = [].slice.call(document.querySelectorAll('.an-mod'));
+  var comModelo = !!(dados.modelos && dados.modelos.length);
   var add = $('ppAdd');
+
+  // índice da variante com esse modelo e essa cor (−1 se não existir)
+  function achar(modeloSlug, corSlug) {
+    for (var k = 0; k < V.length; k++) {
+      if (V[k].modeloSlug === modeloSlug && V[k].corSlug === corSlug) return k;
+    }
+    return -1;
+  }
+
+  // ficha técnica: as medidas e o "Indicado para" seguem o modelo escolhido
+  function fichaDoModelo(v) {
+    var dl = $('anFicha');
+    if (!dl || !v.medidas) return;
+    var velhas = [].slice.call(dl.querySelectorAll('[data-f="med"]'));
+    var ref = velhas.length ? velhas[0] : dl.firstChild;
+    Object.keys(v.medidas).forEach(function (k) {
+      var linha = document.createElement('div');
+      linha.setAttribute('data-f', 'med');
+      var dt = document.createElement('dt');
+      dt.textContent = k;
+      var dd = document.createElement('dd');
+      dd.textContent = v.medidas[k];
+      linha.appendChild(dt);
+      linha.appendChild(dd);
+      dl.insertBefore(linha, ref);
+    });
+    velhas.forEach(function (l) { l.parentNode.removeChild(l); });
+    if ($('anIndicado') && v.indicado) $('anIndicado').textContent = v.indicado;
+  }
 
   function escolher(i, inicial) {
     atual = i;
     var v = V[i];
     if (mv) {
+      // outro modelo = outro arquivo 3D; a pose da câmera e o giro continuam
+      if (v.modelo3d && mv.getAttribute('src') !== v.modelo3d) {
+        mv.setAttribute('poster', v.foto);
+        mv.setAttribute('src', v.modelo3d);
+      }
       mv.setAttribute('variant-name', v.variante);
       if (!mv.loaded) mv.setAttribute('poster', v.foto);
     }
@@ -110,23 +149,79 @@
     if ($('anMaterial')) $('anMaterial').textContent = v.material;
     $('anZap').href = v.zap;
     if (add) add.dataset.slug = v.slug;
-    chips.forEach(function (c, k) {
-      c.classList.toggle('is-on', k === i);
-      c.setAttribute('aria-pressed', k === i ? 'true' : 'false');
-    });
+    if (comModelo) {
+      $('anModeloNome').textContent = v.modelo;
+      modChips.forEach(function (c) {
+        var on = c.dataset.m === v.modeloSlug;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var alvo = achar(c.dataset.m, v.corSlug);
+        if (alvo >= 0) c.querySelector('img').src = V[alvo].foto;
+      });
+      chips.forEach(function (c) {
+        var on = c.dataset.c === v.corSlug;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var alvo = achar(v.modeloSlug, c.dataset.c);
+        if (alvo >= 0) c.querySelector('img').src = V[alvo].foto;
+      });
+      fichaDoModelo(v);
+    } else {
+      chips.forEach(function (c, k) {
+        c.classList.toggle('is-on', k === i);
+        c.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+      });
+    }
     if (!inicial && history.replaceState) {
-      history.replaceState(null, '', location.pathname + '?cor=' + v.corSlug + location.hash);
+      var q = comModelo ? '?modelo=' + v.modeloSlug + '&cor=' + v.corSlug : '?cor=' + v.corSlug;
+      history.replaceState(null, '', location.pathname + q + location.hash);
     }
   }
-  chips.forEach(function (c) {
-    c.addEventListener('click', function () {
-      escolher(parseInt(c.dataset.i, 10), false);
-      if (modo === 'video') mostrar(mv ? '3d' : 'med');
+  function aposTrocar() {
+    if (modo === 'video') mostrar(mv ? '3d' : 'med');
+  }
+  if (comModelo) {
+    modChips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var alvo = achar(c.dataset.m, V[atual].corSlug);
+        if (alvo < 0) for (var k = 0; k < V.length; k++) { if (V[k].modeloSlug === c.dataset.m) { alvo = k; break; } }
+        if (alvo >= 0) escolher(alvo, false);
+        aposTrocar();
+      });
     });
-  });
-  var pedida = new URLSearchParams(location.search).get('cor');
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var alvo = achar(V[atual].modeloSlug, c.dataset.c);
+        if (alvo < 0) for (var k = 0; k < V.length; k++) { if (V[k].corSlug === c.dataset.c) { alvo = k; break; } }
+        if (alvo >= 0) escolher(alvo, false);
+        aposTrocar();
+      });
+    });
+  } else {
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        escolher(parseInt(c.dataset.i, 10), false);
+        aposTrocar();
+      });
+    });
+  }
+  var params = new URLSearchParams(location.search);
+  var pedida = params.get('cor');
+  var pedidoModelo = params.get('modelo');
   var ini = 0;
-  V.forEach(function (v, k) { if (v.corSlug === pedida) ini = k; });
+  if (comModelo) {
+    // modelo e cor; só um dos dois também vale (a 1ª variante que casar)
+    var achou = -1;
+    V.forEach(function (v, k) {
+      if (achou >= 0) return;
+      if ((!pedidoModelo || v.modeloSlug === pedidoModelo) && (!pedida || v.corSlug === pedida)) achou = k;
+    });
+    if (achou < 0 && pedidoModelo) V.forEach(function (v, k) { if (achou < 0 && v.modeloSlug === pedidoModelo) achou = k; });
+    if (achou < 0 && pedida) V.forEach(function (v, k) { if (achou < 0 && v.corSlug === pedida) achou = k; });
+    ini = achou >= 0 ? achou : 0;
+  } else {
+    V.forEach(function (v, k) { if (v.corSlug === pedida) ini = k; });
+  }
   escolher(ini, true);
 
   /* ---------------- sacola compartilhada com o site ---------------- */

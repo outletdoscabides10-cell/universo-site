@@ -2136,6 +2136,10 @@ button { font-family: inherit; }
 .an-cor { width: 84px; cursor: pointer; }
 .an-cor img { width: 52px; height: 52px; }
 .an-cor.is-on { box-shadow: 0 0 0 1px var(--blue-600) inset; }
+/* 2º seletor (modelo), ex.: Cabide de Madeira tradicional / com barra / com presilhas */
+.an-mod { width: 84px; cursor: pointer; }
+.an-mod img { width: 52px; height: 52px; }
+.an-mod.is-on { box-shadow: 0 0 0 1px var(--blue-600) inset; }
 .an-ficha { margin-top: 20px; }
 .an-ficha h2 { font-size: 15px; color: var(--navy-900); margin-bottom: 10px; }
 .an-ficha dl { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
@@ -2151,5 +2155,5 @@ button { font-family: inherit; }
 @media (max-width: 520px) {
   .an-selo-mais { display: none; }
   .an-selo3d { padding: 7px 10px 7px 8px; }
-  .an-cor { width: calc((100% - 18px) / 3); max-width: 84px; }
+  .an-cor, .an-mod { width: calc((100% - 18px) / 3); max-width: 84px; }
 }

@@ -121,7 +121,9 @@ document.getElementById('prodCount').textContent =
 const GRUPOS = {};                 // base -> [produtos na ordem do catálogo]
 window.PRODUTOS.forEach((p) => {
   const m = /^(\d+)/.exec(p.sku || '');
-  p._base = m ? m[1] : (p.sku || p.slug);
+  // anúncio premium (28/12/2026): o grupo é o anúncio — o Cabide de Madeira junta
+  // 3 códigos (4220/4221/4222 = 3 modelos) × 3 cores num card só
+  p._base = p.anuncio || (m ? m[1] : (p.sku || p.slug));
   (GRUPOS[p._base] = GRUPOS[p._base] || []).push(p);
 });
 
@@ -167,6 +169,7 @@ function cardHTML(p) {
   const enter = reduceMotion ? '' : ' is-entering';
   const grupo = grupoDe(p);
   const nCores = grupo.length;
+  const nModelos = new Set(grupo.map((x) => x.modelo).filter(Boolean)).size;
   const hover = nCores > 1
     ? `<img class="prod-hover" src="assets/products/${grupo[1].slug}.webp" alt="" loading="lazy">`
     : ((p.fotos || 1) > 1
@@ -175,7 +178,7 @@ function cardHTML(p) {
   return `<article class="prod-card${enter}" id="p-${p.slug}" data-cat="${p.cats.join(' ')}">
     <div class="prod-photo" data-view="${p.slug}">
       <img src="assets/products/${p.slug}.webp" alt="${esc(titulo)}" loading="lazy">${hover}
-      ${nCores > 1 ? `<span class="prod-cores-badge">${nCores} cores</span>` : ''}
+      ${nCores > 1 ? `<span class="prod-cores-badge">${nModelos > 1 ? `${nModelos} modelos` : `${nCores} cores`}</span>` : ''}
     </div>
     <div class="prod-info">
       <span class="prod-kit">${esc(CAT_LABEL[[...p.cats].reverse().find((c) => CAT_LABEL[c]) || p.cats[0]] || '')}</span>
@@ -307,9 +310,12 @@ const QUOTAS = { cabides: 6, araras: 3, bustos: 1, manequins: 2 };
 const destaques = [];
 const usados = new Set();
 Object.entries(QUOTAS).forEach(([cat, n]) => {
-  window.PRODUTOS.filter((p) => p.cats[0] === cat).slice(0, n).forEach((p) => {
-    if (!usados.has(p.slug)) { usados.add(p.slug); destaques.push(p); }
+  // um destaque por anúncio (as cores/modelos do mesmo anúncio não se repetem)
+  const daCat = [];
+  window.PRODUTOS.filter((p) => p.cats[0] === cat).forEach((p) => {
+    if (!usados.has(p._base) && !daCat.some((q) => q._base === p._base)) daCat.push(p);
   });
+  daCat.slice(0, n).forEach((p) => { usados.add(p._base); destaques.push(p); });
 });
 
 const dropHTML =
@@ -320,7 +326,7 @@ const dropHTML =
       <span class="dp-name">${esc(nome)}<b>R$ ${p.preco_unit} /un.</b></span>
     </a>`;
   }).join('') +
-  `<a href="#produtos" data-filter-jump="todos" role="menuitem" class="dropdown-all">Ver catálogo completo (${window.PRODUTOS.length}) →</a>`;
+  `<a href="#produtos" data-filter-jump="todos" role="menuitem" class="dropdown-all">Ver catálogo completo (${new Set(window.PRODUTOS.map((p) => p._base)).size}) →</a>`;
 
 document.querySelectorAll('.js-drop-products').forEach((el) => { el.innerHTML = dropHTML; });
 
@@ -657,10 +663,13 @@ function abrirProduto(slug) {
   // Página de produto de verdade (p/<slug>.html): URL própria, SEO e link
   // compartilhável — o modal antigo fica de reserva se a página não existir.
   // Anúncio premium (28/12/2026): as cores moram numa página só, p/<anuncio>.html?cor=…
+  // (com modelo: p/<anuncio>.html?modelo=…&cor=…)
   const p = prodBySlug(slug);
   if (p && p.anuncio) {
-    const cor = norm(p.cor || '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    location.href = `p/${p.anuncio}.html${cor ? '?cor=' + cor : ''}`;
+    const slugDe = (s) => norm(s || '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const q = [p.modelo ? 'modelo=' + slugDe(p.modelo) : '', p.cor ? 'cor=' + slugDe(p.cor) : '']
+      .filter(Boolean).join('&');
+    location.href = `p/${p.anuncio}.html${q ? '?' + q : ''}`;
     return;
   }
   location.href = `p/${slug}.html`;

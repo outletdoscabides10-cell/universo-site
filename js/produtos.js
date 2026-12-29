@@ -279,5 +279,302 @@ window.PRODUTOS = [
   },
   "indicado": "Moda infantil: biquíni, maiô, body, camiseta e conjuntinho",
   "desc": "O Cabide Silhueta Infantil tem o contorno do corpinho de criança: o maiô, o biquíni, o body, a camiseta ou o conjuntinho ficam armados como se estivessem vestidos, e o cliente enxerga o caimento da peça ainda na arara.\n\nÉ ideal para a loja de moda infantil montar os seus looks, tanto de moda praia quanto de moda casual. Funciona na arara comum, na parede ou na vitrine, sem nenhuma adaptação.\n\nEscolha a cor que combina com a sua loja:\n• Transparente: acrílico cristal que deixa a estampa e a cor da peça em primeiro plano.\n• Preto: plástico resistente que dá contraste e destaca as peças claras.\n• Prata: plástico resistente com visual moderno, que deixa a arara uniforme.\n\nMedidas: 58,5 cm de altura, 31 cm de largura e 9 mm de espessura.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-de-madeira-tradicional-preto-4220pr",
+  "anuncio": "cabide-de-madeira",
+  "anuncio_nome": "Cabide de Madeira",
+  "cor": "Preto",
+  "modelo": "Tradicional",
+  "variante3d": "Preto",
+  "nome": "Cabide de Madeira Tradicional Preto",
+  "sku": "4220PR",
+  "kit": "",
+  "preco": "7,50",
+  "unidades": 1,
+  "preco_unit": "7,50",
+  "cats": [
+   "cabides",
+   "madeira"
+  ],
+  "material": "Madeira, gancho cromado",
+  "galeria": [
+   "",
+   "-2",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-madeira-tradicional.glb",
+  "camera3d": "0deg 90deg 1m",
+  "medidas": {
+   "Largura": "44 cm",
+   "Altura": "26 cm (com o gancho)",
+   "Espessura": "11 mm"
+  },
+  "indicado": "Blusas, camisas, vestidos e casacos",
+  "desc": "O Cabide de Madeira deixa a arara com cara de loja de marca: a peça fica bem armada nos ombros e a arara fica uniforme e elegante.\n\nSão 3 modelos, com o mesmo corpo de madeira e gancho cromado:\n• Tradicional: para blusas, camisas, vestidos e casacos. Tem entalhes nas pontas para pendurar peças de alça.\n• Com barra: o mesmo cabide com uma barra de madeira embaixo, para dobrar a calça ou a saia junto da blusa ou do paletó.\n• Com presilhas: tem uma barra de metal com duas presilhas para prender a calça, a saia ou a bermuda e montar o conjunto num cabide só.\n\nEscolha a cor que combina com a sua loja:\n• Preto: elegante e destaca as peças claras.\n• Marfim: madeira natural clara, com os veios aparentes.\n• Branco: visual limpo, que deixa a loja mais clara.\n\nMedidas: tradicional e com barra com 44 cm de largura e 26 cm de altura; com presilhas com 44,5 cm de largura e 29 cm de altura. Espessura de 11 mm.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-de-madeira-tradicional-marfim-4220mf",
+  "anuncio": "cabide-de-madeira",
+  "anuncio_nome": "Cabide de Madeira",
+  "cor": "Marfim",
+  "modelo": "Tradicional",
+  "variante3d": "Marfim",
+  "nome": "Cabide de Madeira Tradicional Marfim",
+  "sku": "4220MF",
+  "kit": "",
+  "preco": "6,99",
+  "unidades": 1,
+  "preco_unit": "6,99",
+  "cats": [
+   "cabides",
+   "madeira"
+  ],
+  "material": "Madeira, gancho cromado",
+  "galeria": [
+   "",
+   "-2",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-madeira-tradicional.glb",
+  "camera3d": "0deg 90deg 1m",
+  "medidas": {
+   "Largura": "44 cm",
+   "Altura": "26 cm (com o gancho)",
+   "Espessura": "11 mm"
+  },
+  "indicado": "Blusas, camisas, vestidos e casacos",
+  "desc": "O Cabide de Madeira deixa a arara com cara de loja de marca: a peça fica bem armada nos ombros e a arara fica uniforme e elegante.\n\nSão 3 modelos, com o mesmo corpo de madeira e gancho cromado:\n• Tradicional: para blusas, camisas, vestidos e casacos. Tem entalhes nas pontas para pendurar peças de alça.\n• Com barra: o mesmo cabide com uma barra de madeira embaixo, para dobrar a calça ou a saia junto da blusa ou do paletó.\n• Com presilhas: tem uma barra de metal com duas presilhas para prender a calça, a saia ou a bermuda e montar o conjunto num cabide só.\n\nEscolha a cor que combina com a sua loja:\n• Preto: elegante e destaca as peças claras.\n• Marfim: madeira natural clara, com os veios aparentes.\n• Branco: visual limpo, que deixa a loja mais clara.\n\nMedidas: tradicional e com barra com 44 cm de largura e 26 cm de altura; com presilhas com 44,5 cm de largura e 29 cm de altura. Espessura de 11 mm.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-de-madeira-tradicional-branco-4220br",
+  "anuncio": "cabide-de-madeira",
+  "anuncio_nome": "Cabide de Madeira",
+  "cor": "Branco",
+  "modelo": "Tradicional",
+  "variante3d": "Branco",
+  "nome": "Cabide de Madeira Tradicional Branco",
+  "sku": "4220BR",
+  "kit": "",
+  "preco": "7,50",
+  "unidades": 1,
+  "preco_unit": "7,50",
+  "cats": [
+   "cabides",
+   "madeira"
+  ],
+  "material": "Madeira, gancho cromado",
+  "galeria": [
+   "",
+   "-2",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-madeira-tradicional.glb",
+  "camera3d": "0deg 90deg 1m",
+  "medidas": {
+   "Largura": "44 cm",
+   "Altura": "26 cm (com o gancho)",
+   "Espessura": "11 mm"
+  },
+  "indicado": "Blusas, camisas, vestidos e casacos",
+  "desc": "O Cabide de Madeira deixa a arara com cara de loja de marca: a peça fica bem armada nos ombros e a arara fica uniforme e elegante.\n\nSão 3 modelos, com o mesmo corpo de madeira e gancho cromado:\n• Tradicional: para blusas, camisas, vestidos e casacos. Tem entalhes nas pontas para pendurar peças de alça.\n• Com barra: o mesmo cabide com uma barra de madeira embaixo, para dobrar a calça ou a saia junto da blusa ou do paletó.\n• Com presilhas: tem uma barra de metal com duas presilhas para prender a calça, a saia ou a bermuda e montar o conjunto num cabide só.\n\nEscolha a cor que combina com a sua loja:\n• Preto: elegante e destaca as peças claras.\n• Marfim: madeira natural clara, com os veios aparentes.\n• Branco: visual limpo, que deixa a loja mais clara.\n\nMedidas: tradicional e com barra com 44 cm de largura e 26 cm de altura; com presilhas com 44,5 cm de largura e 29 cm de altura. Espessura de 11 mm.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-de-madeira-com-barra-preto-4221pr",
+  "anuncio": "cabide-de-madeira",
+  "anuncio_nome": "Cabide de Madeira",
+  "cor": "Preto",
+  "modelo": "Com barra",
+  "variante3d": "Preto",
+  "nome": "Cabide de Madeira com Barra Preto",
+  "sku": "4221PR",
+  "kit": "",
+  "preco": "7,99",
+  "unidades": 1,
+  "preco_unit": "7,99",
+  "cats": [
+   "cabides",
+   "madeira"
+  ],
+  "material": "Madeira, gancho cromado",
+  "galeria": [
+   "",
+   "-2",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-madeira-com-barra.glb",
+  "camera3d": "0deg 90deg 1m",
+  "medidas": {
+   "Largura": "44 cm",
+   "Altura": "26 cm (com o gancho)",
+   "Espessura": "11 mm"
+  },
+  "indicado": "Blusas, camisas e paletós, com a calça ou a saia dobrada na barra",
+  "desc": "O Cabide de Madeira deixa a arara com cara de loja de marca: a peça fica bem armada nos ombros e a arara fica uniforme e elegante.\n\nSão 3 modelos, com o mesmo corpo de madeira e gancho cromado:\n• Tradicional: para blusas, camisas, vestidos e casacos. Tem entalhes nas pontas para pendurar peças de alça.\n• Com barra: o mesmo cabide com uma barra de madeira embaixo, para dobrar a calça ou a saia junto da blusa ou do paletó.\n• Com presilhas: tem uma barra de metal com duas presilhas para prender a calça, a saia ou a bermuda e montar o conjunto num cabide só.\n\nEscolha a cor que combina com a sua loja:\n• Preto: elegante e destaca as peças claras.\n• Marfim: madeira natural clara, com os veios aparentes.\n• Branco: visual limpo, que deixa a loja mais clara.\n\nMedidas: tradicional e com barra com 44 cm de largura e 26 cm de altura; com presilhas com 44,5 cm de largura e 29 cm de altura. Espessura de 11 mm.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-de-madeira-com-barra-marfim-4221mf",
+  "anuncio": "cabide-de-madeira",
+  "anuncio_nome": "Cabide de Madeira",
+  "cor": "Marfim",
+  "modelo": "Com barra",
+  "variante3d": "Marfim",
+  "nome": "Cabide de Madeira com Barra Marfim",
+  "sku": "4221MF",
+  "kit": "",
+  "preco": "7,99",
+  "unidades": 1,
+  "preco_unit": "7,99",
+  "cats": [
+   "cabides",
+   "madeira"
+  ],
+  "material": "Madeira, gancho cromado",
+  "galeria": [
+   "",
+   "-2",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-madeira-com-barra.glb",
+  "camera3d": "0deg 90deg 1m",
+  "medidas": {
+   "Largura": "44 cm",
+   "Altura": "26 cm (com o gancho)",
+   "Espessura": "11 mm"
+  },
+  "indicado": "Blusas, camisas e paletós, com a calça ou a saia dobrada na barra",
+  "desc": "O Cabide de Madeira deixa a arara com cara de loja de marca: a peça fica bem armada nos ombros e a arara fica uniforme e elegante.\n\nSão 3 modelos, com o mesmo corpo de madeira e gancho cromado:\n• Tradicional: para blusas, camisas, vestidos e casacos. Tem entalhes nas pontas para pendurar peças de alça.\n• Com barra: o mesmo cabide com uma barra de madeira embaixo, para dobrar a calça ou a saia junto da blusa ou do paletó.\n• Com presilhas: tem uma barra de metal com duas presilhas para prender a calça, a saia ou a bermuda e montar o conjunto num cabide só.\n\nEscolha a cor que combina com a sua loja:\n• Preto: elegante e destaca as peças claras.\n• Marfim: madeira natural clara, com os veios aparentes.\n• Branco: visual limpo, que deixa a loja mais clara.\n\nMedidas: tradicional e com barra com 44 cm de largura e 26 cm de altura; com presilhas com 44,5 cm de largura e 29 cm de altura. Espessura de 11 mm.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-de-madeira-com-barra-branco-4221br",
+  "anuncio": "cabide-de-madeira",
+  "anuncio_nome": "Cabide de Madeira",
+  "cor": "Branco",
+  "modelo": "Com barra",
+  "variante3d": "Branco",
+  "nome": "Cabide de Madeira com Barra Branco",
+  "sku": "4221BR",
+  "kit": "",
+  "preco": "7,99",
+  "unidades": 1,
+  "preco_unit": "7,99",
+  "cats": [
+   "cabides",
+   "madeira"
+  ],
+  "material": "Madeira, gancho cromado",
+  "galeria": [
+   "",
+   "-2",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-madeira-com-barra.glb",
+  "camera3d": "0deg 90deg 1m",
+  "medidas": {
+   "Largura": "44 cm",
+   "Altura": "26 cm (com o gancho)",
+   "Espessura": "11 mm"
+  },
+  "indicado": "Blusas, camisas e paletós, com a calça ou a saia dobrada na barra",
+  "desc": "O Cabide de Madeira deixa a arara com cara de loja de marca: a peça fica bem armada nos ombros e a arara fica uniforme e elegante.\n\nSão 3 modelos, com o mesmo corpo de madeira e gancho cromado:\n• Tradicional: para blusas, camisas, vestidos e casacos. Tem entalhes nas pontas para pendurar peças de alça.\n• Com barra: o mesmo cabide com uma barra de madeira embaixo, para dobrar a calça ou a saia junto da blusa ou do paletó.\n• Com presilhas: tem uma barra de metal com duas presilhas para prender a calça, a saia ou a bermuda e montar o conjunto num cabide só.\n\nEscolha a cor que combina com a sua loja:\n• Preto: elegante e destaca as peças claras.\n• Marfim: madeira natural clara, com os veios aparentes.\n• Branco: visual limpo, que deixa a loja mais clara.\n\nMedidas: tradicional e com barra com 44 cm de largura e 26 cm de altura; com presilhas com 44,5 cm de largura e 29 cm de altura. Espessura de 11 mm.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-de-madeira-com-presilhas-preto-4222pc",
+  "anuncio": "cabide-de-madeira",
+  "anuncio_nome": "Cabide de Madeira",
+  "cor": "Preto",
+  "modelo": "Com presilhas",
+  "variante3d": "Preto",
+  "nome": "Cabide de Madeira com Presilhas Preto",
+  "sku": "4222PC",
+  "kit": "",
+  "preco": "9,99",
+  "unidades": 1,
+  "preco_unit": "9,99",
+  "cats": [
+   "cabides",
+   "madeira"
+  ],
+  "material": "Madeira, gancho e presilhas cromados",
+  "galeria": [
+   "",
+   "-2",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-madeira-com-presilhas.glb",
+  "camera3d": "0deg 90deg 1m",
+  "medidas": {
+   "Largura": "44,5 cm",
+   "Altura": "29 cm (com o gancho e as presilhas)",
+   "Espessura": "11 mm"
+  },
+  "indicado": "Conjuntos: a blusa em cima e a calça, a saia ou a bermuda presa nas presilhas",
+  "desc": "O Cabide de Madeira deixa a arara com cara de loja de marca: a peça fica bem armada nos ombros e a arara fica uniforme e elegante.\n\nSão 3 modelos, com o mesmo corpo de madeira e gancho cromado:\n• Tradicional: para blusas, camisas, vestidos e casacos. Tem entalhes nas pontas para pendurar peças de alça.\n• Com barra: o mesmo cabide com uma barra de madeira embaixo, para dobrar a calça ou a saia junto da blusa ou do paletó.\n• Com presilhas: tem uma barra de metal com duas presilhas para prender a calça, a saia ou a bermuda e montar o conjunto num cabide só.\n\nEscolha a cor que combina com a sua loja:\n• Preto: elegante e destaca as peças claras.\n• Marfim: madeira natural clara, com os veios aparentes.\n• Branco: visual limpo, que deixa a loja mais clara.\n\nMedidas: tradicional e com barra com 44 cm de largura e 26 cm de altura; com presilhas com 44,5 cm de largura e 29 cm de altura. Espessura de 11 mm.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-de-madeira-com-presilhas-marfim-4222mc",
+  "anuncio": "cabide-de-madeira",
+  "anuncio_nome": "Cabide de Madeira",
+  "cor": "Marfim",
+  "modelo": "Com presilhas",
+  "variante3d": "Marfim",
+  "nome": "Cabide de Madeira com Presilhas Marfim",
+  "sku": "4222MC",
+  "kit": "",
+  "preco": "10,00",
+  "unidades": 1,
+  "preco_unit": "10,00",
+  "cats": [
+   "cabides",
+   "madeira"
+  ],
+  "material": "Madeira, gancho e presilhas cromados",
+  "galeria": [
+   "",
+   "-2",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-madeira-com-presilhas.glb",
+  "camera3d": "0deg 90deg 1m",
+  "medidas": {
+   "Largura": "44,5 cm",
+   "Altura": "29 cm (com o gancho e as presilhas)",
+   "Espessura": "11 mm"
+  },
+  "indicado": "Conjuntos: a blusa em cima e a calça, a saia ou a bermuda presa nas presilhas",
+  "desc": "O Cabide de Madeira deixa a arara com cara de loja de marca: a peça fica bem armada nos ombros e a arara fica uniforme e elegante.\n\nSão 3 modelos, com o mesmo corpo de madeira e gancho cromado:\n• Tradicional: para blusas, camisas, vestidos e casacos. Tem entalhes nas pontas para pendurar peças de alça.\n• Com barra: o mesmo cabide com uma barra de madeira embaixo, para dobrar a calça ou a saia junto da blusa ou do paletó.\n• Com presilhas: tem uma barra de metal com duas presilhas para prender a calça, a saia ou a bermuda e montar o conjunto num cabide só.\n\nEscolha a cor que combina com a sua loja:\n• Preto: elegante e destaca as peças claras.\n• Marfim: madeira natural clara, com os veios aparentes.\n• Branco: visual limpo, que deixa a loja mais clara.\n\nMedidas: tradicional e com barra com 44 cm de largura e 26 cm de altura; com presilhas com 44,5 cm de largura e 29 cm de altura. Espessura de 11 mm.\nVendido por unidade."
+ },
+ {
+  "slug": "cabide-de-madeira-com-presilhas-branco-4222bc",
+  "anuncio": "cabide-de-madeira",
+  "anuncio_nome": "Cabide de Madeira",
+  "cor": "Branco",
+  "modelo": "Com presilhas",
+  "variante3d": "Branco",
+  "nome": "Cabide de Madeira com Presilhas Branco",
+  "sku": "4222BC",
+  "kit": "",
+  "preco": "9,99",
+  "unidades": 1,
+  "preco_unit": "9,99",
+  "cats": [
+   "cabides",
+   "madeira"
+  ],
+  "material": "Madeira, gancho e presilhas cromados",
+  "galeria": [
+   "",
+   "-2",
+   "-med"
+  ],
+  "modelo3d": "assets/3d/cabide-madeira-com-presilhas.glb",
+  "camera3d": "0deg 90deg 1m",
+  "medidas": {
+   "Largura": "44,5 cm",
+   "Altura": "29 cm (com o gancho e as presilhas)",
+   "Espessura": "11 mm"
+  },
+  "indicado": "Conjuntos: a blusa em cima e a calça, a saia ou a bermuda presa nas presilhas",
+  "desc": "O Cabide de Madeira deixa a arara com cara de loja de marca: a peça fica bem armada nos ombros e a arara fica uniforme e elegante.\n\nSão 3 modelos, com o mesmo corpo de madeira e gancho cromado:\n• Tradicional: para blusas, camisas, vestidos e casacos. Tem entalhes nas pontas para pendurar peças de alça.\n• Com barra: o mesmo cabide com uma barra de madeira embaixo, para dobrar a calça ou a saia junto da blusa ou do paletó.\n• Com presilhas: tem uma barra de metal com duas presilhas para prender a calça, a saia ou a bermuda e montar o conjunto num cabide só.\n\nEscolha a cor que combina com a sua loja:\n• Preto: elegante e destaca as peças claras.\n• Marfim: madeira natural clara, com os veios aparentes.\n• Branco: visual limpo, que deixa a loja mais clara.\n\nMedidas: tradicional e com barra com 44 cm de largura e 26 cm de altura; com presilhas com 44,5 cm de largura e 29 cm de altura. Espessura de 11 mm.\nVendido por unidade."
  }
 ];
