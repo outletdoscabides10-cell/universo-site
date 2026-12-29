@@ -121,8 +121,8 @@ document.getElementById('prodCount').textContent =
 const GRUPOS = {};                 // base -> [produtos na ordem do catálogo]
 window.PRODUTOS.forEach((p) => {
   const m = /^(\d+)/.exec(p.sku || '');
-  // anúncio premium (28/12/2026): o grupo é o anúncio — o Cabide de Madeira junta
-  // 3 códigos (4220/4221/4222 = 3 modelos) × 3 cores num card só
+  // anúncio premium (28/12/2026): o grupo é o anúncio — todas as cores (e presilhas)
+  // do mesmo anúncio num card só
   p._base = p.anuncio || (m ? m[1] : (p.sku || p.slug));
   (GRUPOS[p._base] = GRUPOS[p._base] || []).push(p);
 });
@@ -170,15 +170,19 @@ function cardHTML(p) {
   const grupo = grupoDe(p);
   const nCores = grupo.length;
   const nModelos = new Set(grupo.map((x) => x.modelo).filter(Boolean)).size;
+  // 2ª dimensão com rótulo (ex.: presilha cromada/dourada/rosé) não é "modelo"
+  const rot = (grupo.find((x) => x.modelo_rotulo) || {}).modelo_rotulo;
+  const selo = rot ? `${new Set(grupo.map((x) => x.cor)).size} cores · ${nModelos} ${rot.toLowerCase()}s`
+    : (nModelos > 1 ? `${nModelos} modelos` : `${nCores} cores`);
   const hover = nCores > 1
     ? `<img class="prod-hover" src="assets/products/${grupo[1].slug}.webp" alt="" loading="lazy">`
     : ((p.fotos || 1) > 1
       ? `<img class="prod-hover" src="assets/products/${p.slug}-2.webp" alt="" loading="lazy">` : '');
-  const titulo = nCores > 1 ? nomeBase(p) : p.nome;
+  const titulo = p.anuncio_nome || (nCores > 1 ? nomeBase(p) : p.nome);
   return `<article class="prod-card${enter}" id="p-${p.slug}" data-cat="${p.cats.join(' ')}">
     <div class="prod-photo" data-view="${p.slug}">
       <img src="assets/products/${p.slug}.webp" alt="${esc(titulo)}" loading="lazy">${hover}
-      ${nCores > 1 ? `<span class="prod-cores-badge">${nModelos > 1 ? `${nModelos} modelos` : `${nCores} cores`}</span>` : ''}
+      ${nCores > 1 ? `<span class="prod-cores-badge">${selo}</span>` : ''}
     </div>
     <div class="prod-info">
       <span class="prod-kit">${esc(CAT_LABEL[[...p.cats].reverse().find((c) => CAT_LABEL[c]) || p.cats[0]] || '')}</span>

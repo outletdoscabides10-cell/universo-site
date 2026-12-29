@@ -2064,7 +2064,7 @@ button { font-family: inherit; }
 .pp-rel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .pp-rel-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 8px; transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
 .pp-rel-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-.pp-rel-foto { display: grid; place-items: center; height: 130px; }
+.pp-rel-foto { display: grid; place-items: center; height: 130px; grid-template-rows: 100%; }
 .pp-rel-foto img { max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .pp-rel-nome { font: 600 13.5px/1.35 var(--font); color: var(--navy-900); }
 .pp-rel-card strong { font-size: 14px; color: var(--navy-800); }
@@ -2110,10 +2110,14 @@ button { font-family: inherit; }
    ANÚNCIO PREMIUM (28/12/2026): capa 3D girável + medidas + vídeo
    + cores na mesma página (p/<anuncio>.html, script p/anuncio.js)
    ================================================================ */
-.an-palco { position: relative; display: grid; }
+.an-palco { position: relative; display: grid; container-type: inline-size; }
 .an-palco > .an-item { position: absolute; inset: 0; width: 100%; height: 100%; }
 .an-palco > [hidden] { display: none !important; }
-.an-palco model-viewer { background: #fff; --poster-color: #fff; --progress-bar-color: var(--blue-600); --progress-bar-height: 3px; }
+.an-palco model-viewer { background: transparent; --poster-color: #fff; --progress-bar-color: var(--blue-600); --progress-bar-height: 3px; }
+/* sombra leve embaixo do produto no 3D, igual à das capas (dono, 29/12/2026: "sombra na foto de capa de todos os anuncios").
+   No 3D a câmera fica de frente (o chão do model-viewer fica de lado e a sombra dele some), então a sombra vem do
+   recorte do próprio produto: 2% para baixo, desfoque de 1,1% (o blur do CSS é 2×), 22% de opacidade. */
+.an-palco model-viewer { filter: drop-shadow(0 2cqw 2.2cqw rgba(0, 0, 0, .22)); }
 .an-palco img.an-item { object-fit: contain; background: #fff; }
 .an-palco video.an-item { object-fit: contain; background: #f3f5f9; }
 .an-selo3d { position: absolute; left: 14px; top: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px 8px 10px; font: 700 11.5px/1 var(--font); letter-spacing: 0.03em; color: var(--navy-900); background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); border-radius: 999px; pointer-events: none; }
